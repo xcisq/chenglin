@@ -1,0 +1,108 @@
+:root {
+  color-scheme: light;
+  --canvas: oklch(0.995 0.004 285);
+  --surface: oklch(0.955 0.028 285);
+  --surface-strong: oklch(0.915 0.05 285);
+  --text: oklch(0.29 0.02 285);
+  --muted: oklch(0.49 0.028 285);
+  --faint: oklch(0.55 0.025 285);
+  --accent: #938bc6;
+  --accent-dark: #645790;
+  --divider: oklch(0.84 0.035 285);
+  --font-body: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+  --font-ui: -apple-system, "SF Pro Text", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  font-family: var(--font-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--text);
+  background: var(--canvas);
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+html[lang="en"] {
+  --font-body: Georgia, "Times New Roman", "Songti SC", serif;
+}
+
+html[lang="en"] .news-content,
+html[lang="en"] .intro-text,
+html[lang="en"] .section-heading p,
+html[lang="en"] .more {
+  max-width: 65ch;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--canvas);
+}
+
+body,
+button {
+  font-family: var(--font-body);
+}
+
+button,
+a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+::selection {
+  color: var(--accent-dark);
+  background: var(--surface-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,209 @@
+.timeline-container {
+  position: relative;
+  padding-left: 72px;
+}
+
+.timeline-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 64px;
+  width: 1px;
+  background: var(--divider);
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 2rem;
+  left: -13px;
+  width: 11px;
+  height: 11px;
+  border: 3px solid var(--canvas);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+  z-index: 1;
+}
+
+.timeline-label {
+  position: absolute;
+  top: 1.5rem;
+  right: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 48px;
+  margin-right: 16px;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  text-align: center;
+}
+
+.exp-type {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  color: var(--accent-dark);
+  background: var(--surface-strong);
+  font-size: 0.62rem;
+}
+
+.timeline-content {
+  display: flex;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: 2px 24px 2px 2px;
+  background: var(--surface);
+  box-shadow: 0 1px 3px oklch(0.27 0.015 20 / 0.08);
+}
+
+.org-logo-container {
+  display: flex;
+  flex: 0 0 32px;
+  align-items: flex-start;
+  padding-top: 0.15rem;
+}
+
+.org-logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.exp-container {
+  min-width: 0;
+  flex: 1;
+}
+
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.exp-organization-name {
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.exp-role {
+  margin-top: 0.25rem;
+  color: var(--accent-dark);
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+.exp-period {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.exp-location {
+  margin-top: 0.25rem;
+  color: var(--muted);
+}
+
+.exp-details {
+  max-width: 36rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.82rem;
+  line-height: 1.85;
+}
+
+.exp-details li {
+  position: relative;
+  margin-top: 0.65rem;
+  padding-left: 1rem;
+}
+
+.exp-details li::before {
+  content: "✦";
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--accent);
+  font-size: 0.65rem;
+}
+
+.detail-label {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.exp-details strong {
+  color: var(--accent-dark);
+}
+
+.project-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+.role-tag {
+  padding: 0.15rem 0.55rem;
+  border-radius: 4px;
+  color: var(--muted);
+  background: var(--canvas);
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+}
+
+@media (hover: hover) {
+  .exp-organization-name:hover {
+    color: var(--accent-dark);
+  }
+}
+
+@media (max-width: 700px) {
+  .timeline-container {
+    padding-left: 0;
+  }
+
+  .timeline-container::before,
+  .timeline-item::before {
+    display: none;
+  }
+
+  .timeline-label {
+    position: static;
+    flex-direction: row;
+    gap: 0.65rem;
+    width: auto;
+    margin: 0 0 0.65rem;
+  }
+
+}
+
+@media (max-width: 520px) {
+  .timeline-content {
+    flex-direction: column;
+    padding: 1.15rem;
+  }
+
+  .timeline-header {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .exp-period {
+    align-items: flex-start;
+  }
+}

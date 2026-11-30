@@ -1,0 +1,261 @@
+.section {
+  margin: 0 0 4rem;
+  scroll-margin-top: 84px;
+}
+
+.section-heading {
+  margin-bottom: 1.25rem;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+}
+
+.card-title::before {
+  content: "";
+  flex: 0 0 1.5rem;
+  height: 2px;
+  background: var(--accent);
+}
+
+.section-heading p {
+  margin: 0.5rem 0 0 2.15rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.intro-text {
+  max-width: 44rem;
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+.intro-text > p:first-child {
+  color: var(--text);
+  font-size: 1.06rem;
+}
+
+.intro-text p {
+  margin: 0 0 0.85rem;
+}
+
+.intro-text strong,
+.news-content strong {
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+.callout {
+  position: relative;
+  max-width: 38rem;
+  margin-top: 1.25rem;
+  padding: 1rem 2.75rem 1rem 1rem;
+  border-radius: 2px 18px 2px 2px;
+  color: var(--accent-dark);
+  background: var(--surface);
+  font-size: 0.86rem;
+}
+
+.callout::after {
+  content: "✦";
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  color: var(--accent);
+}
+
+.news-list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px dashed var(--divider);
+  list-style: none;
+}
+
+.news-list li {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.65rem 0;
+  border-bottom: 1px dashed var(--divider);
+  font-size: 0.82rem;
+}
+
+.news-time {
+  color: var(--accent-dark);
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.news-ref {
+  color: var(--accent-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--divider);
+  text-underline-offset: 3px;
+}
+
+.awards-list {
+  border-top: 1px dashed var(--divider);
+}
+
+.award-item {
+  display: grid;
+  grid-template-columns: 16px 76px minmax(0, 1fr) auto;
+  gap: 0.65rem;
+  align-items: baseline;
+  padding: 0.7rem 0;
+  border-bottom: 1px dashed var(--divider);
+}
+
+.award-icon {
+  color: var(--accent);
+  font-size: 0.65rem;
+}
+
+.award-year {
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.award-text {
+  font-size: 0.82rem;
+}
+
+.award-highlight {
+  color: var(--accent-dark);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  text-align: right;
+  text-wrap: balance;
+}
+
+.education-item {
+  padding: 1.25rem 0;
+  border-top: 1px dashed var(--divider);
+}
+
+.education-item:last-child {
+  border-bottom: 1px dashed var(--divider);
+}
+
+.education-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.education-university {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 750;
+}
+
+.education-degree {
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+}
+
+.education-degree strong {
+  color: var(--accent-dark);
+}
+
+.education-period {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.education-location {
+  margin-top: 0.25rem;
+  color: var(--muted);
+}
+
+.education-gpa,
+.education-languages {
+  display: inline-block;
+  margin: 0.85rem 1rem 0 0;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+}
+
+.education-courses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.education-courses li {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  color: var(--muted);
+  background: var(--surface);
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+}
+
+.more {
+  max-width: 40rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.9;
+}
+
+.more p {
+  margin: 0 0 0.75rem;
+}
+
+@media (hover: hover) {
+  .news-ref:hover,
+  .site-footer a:hover {
+    color: var(--accent-dark);
+    text-decoration-color: var(--accent);
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    margin-bottom: 3rem;
+  }
+
+  .award-item {
+    grid-template-columns: 14px 66px minmax(0, 1fr);
+  }
+
+  .award-highlight {
+    grid-column: 3;
+    text-align: left;
+  }
+
+  .education-header {
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .education-period {
+    align-items: flex-start;
+  }
+}
