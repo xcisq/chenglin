@@ -62,7 +62,7 @@ export default function Hero() {
                         ))}
                     </div>
                     <div className="contact-small">
-                        <a className="icon-link icon-link-primary" href="/chenglin-xu-cv.pdf" download={text.filename}>
+                        <a className="icon-link icon-link-primary" href={`${import.meta.env.BASE_URL}chenglin-xu-cv.pdf`} download={text.filename}>
                             <FileText size={16} strokeWidth={1.7} aria-hidden="true" />
                             <span>{text.cv}</span>
                         </a>
