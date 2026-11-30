@@ -4,6 +4,7 @@
 # 打包输出 (Build outputs)
 /dist
 /build
+/design
 
 # 日志文件 (Logs)
 logs
@@ -17,6 +18,7 @@ pnpm-debug.log*
 .npm
 .yarn-cache
 .pnpm-store
+.vite
 .vite/cache
 .eslintcache
 .cache

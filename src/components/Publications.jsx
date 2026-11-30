@@ -1,146 +1,75 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
+import { useLanguage } from "../context/useLanguage";
 import "../css/Publications.css";
-import { publications, tagColors, tagStyleMap, getPaperLinks, projectPath } from "../data/publications.js";
+import { publications, getPaperLinks } from "../data/publications.js";
 import { VenueTags, AuthorList, PaperTag } from "./PaperMeta.jsx";
 
 export default function Publications() {
-    const [selectedTag, setSelectedTag] = useState("");
-
-    const filteredPublications = selectedTag
-        ? publications.filter((p) => p.tags.includes(selectedTag))
-        : publications;
-
-    const handleTagClick = (tag) => {
-        setSelectedTag(selectedTag === tag ? "" : tag);
-    };
-    const handleSelectChange = (event) => {
-        const newTag = event.target.value;
-        handleTagClick(newTag);
-    };
+    const { language } = useLanguage();
+    const isChinese = language === "zh";
 
     return (
-        <div className="publications" id="publications" style={{marginTop:"1rem"}}>
-            <div className="publications-select">
-                <div className="card-title">
-                    Publications
-                </div>
-
-                <select
-                    className="tag-select-filter"
-                    value={selectedTag}
-                    onChange={handleSelectChange}
-                    style={{background: `${tagColors[selectedTag]}`}}
-                >
-                    <option value="">All</option>
-                    {Object.keys(tagStyleMap).map((tag) => (
-                        <option key={tag} value={tag}>
-                            {tag}
-                        </option>
-                    ))}
-
-                </select>
+        <section className="publications section" id="publications">
+            <div className="section-heading">
+                <h2 className="card-title">{isChinese ? "研究与项目" : "Research & projects"}</h2>
+                <p>{isChinese
+                    ? "我主要关注 Agent、AI 产品和大模型评测，也在这里记录一些前后端项目。"
+                    : "My main interests are Agent systems, AI products, and LLM evaluation. This page also includes selected full-stack and visualization work."}</p>
             </div>
-
-            {/*<div className="tag-filter">*/}
-            {/*    <span*/}
-            {/*        className={`${selectedTag === "Selected" ? "active" : ""} rainbow-tag`}*/}
-            {/*        style={{color: tagStyleMap["Selected"]}}*/}
-            {/*        onClick={() => handleTagClick("Selected")}*/}
-            {/*    >*/}
-            {/*            #Selected*/}
-            {/*        </span>*/}
-            {/*    <span*/}
-            {/*        key={"In Submission"}*/}
-            {/*        className={`${selectedTag === "In Submission" ? "active" : ""} submission-tag`}*/}
-            {/*        onClick={() => handleTagClick("In Submission")}*/}
-            {/*    >*/}
-            {/*            #In Submission*/}
-            {/*        </span>*/}
-                {/*{Object.keys(tagStyleMap).map((tag) => {*/}
-                {/*        if (tag === "Selected") {*/}
-                {/*            return (<span*/}
-                {/*                key={tag}*/}
-                {/*                className={`${selectedTag === tag ? "active" : ""} rainbow-tag`}*/}
-                {/*                style={{color: tagStyleMap[tag]}}*/}
-                {/*                onClick={() => handleTagClick(tag)}*/}
-                {/*            >*/}
-                {/*        #{tag}*/}
-                {/*    </span>)*/}
-                {/*        } else if (tag === "In Submission") {*/}
-                {/*            return (<span*/}
-                {/*                key={tag}*/}
-                {/*                className={`${selectedTag === tag ? "active" : ""} submission-tag`}*/}
-                {/*                onClick={() => handleTagClick(tag)}*/}
-                {/*            >*/}
-                {/*        #{tag}*/}
-                {/*    </span>)*/}
-                {/*        }*/}
-                {/*        // else return (<span*/}
-                {/*        //     key={tag}*/}
-                {/*        //     className={`filter-tag ${selectedTag === tag ? "active" : ""}`}*/}
-                {/*        //     style={{color: tagStyleMap[tag]}}*/}
-                {/*        //     onClick={() => handleTagClick(tag)}*/}
-                {/*        // >*/}
-                {/*        //     #{tag}*/}
-                {/*        // </span>)*/}
-                {/*    }*/}
-                {/*)}*/}
-            {/*</div>*/}
-
-            <div className="publications-info">
-                {/*My publications reflect my ongoing exploration of human–AI interaction and creativity support.*/}
-                {/*You can click on the tags below to filter papers by topic or research area.*/}
-                <div className="publications-info-small">* indicates equal contribution, and † denotes the advising
-                    professor.</div>
-            </div>
-
 
             <div className="publications-list">
-                {filteredPublications.map((paper) => (
-                    <div key={paper.id} className="publication-card" id={paper.id}>
-                        <Link to={projectPath(paper.id)} className="publication-image-link">
-                            <img
-                                src={paper.image}
-                                alt={paper.title}
-                                className="publication-image"
-                                loading="lazy"
-                                decoding="async"
-                            />
-                        </Link>
+                {publications.map((paper) => {
+                    const links = getPaperLinks(paper, language);
+                    const primaryLink = links[0];
+                    const titleText = isChinese ? paper.title : paper.titleEn;
+                    const image = !isChinese && paper.imageEn ? paper.imageEn : paper.image;
+                    const title = (
+                        <h3 className="publication-title">
+                            {primaryLink ? (
+                                <a href={primaryLink.url} target="_blank" rel="noopener noreferrer">
+                                    {titleText}
+                                </a>
+                            ) : titleText}
+                        </h3>
+                    );
 
-                        <div className="publication-content">
-                            <VenueTags venues={paper.venues} />
+                    return (
+                        <article key={paper.id} className="publication-card" id={paper.id}>
+                            {primaryLink ? (
+                                <a href={primaryLink.url} target="_blank" rel="noopener noreferrer" className="publication-image-link" aria-label={`${isChinese ? "查看" : "View"} ${titleText}`}>
+                                    <img src={image} alt={`${titleText} ${isChinese ? "项目配图" : "project image"}`} className={`publication-image publication-image-${paper.id}`} width={paper.imageWidth} height={paper.imageHeight} loading="lazy" decoding="async" />
+                                </a>
+                            ) : (
+                                <div className="publication-image-link">
+                                    <img src={image} alt={isChinese ? "AILA 自动提示词优化流程图" : "AILA automated prompt optimization workflow"} className="publication-image publication-image-aila" width={paper.imageWidth} height={paper.imageHeight} loading="lazy" decoding="async" />
+                                </div>
+                            )}
 
-                            <div className="publication-title-wrapper">
-                                <Link to={projectPath(paper.id)} className="publication-title">
-                                    {paper.title}
-                                </Link>
-                                <div className="abstract-popup">{paper.abstract}</div>
-                            </div>
-
-                            <div className="publication-authors">
-                                <AuthorList authors={paper.authors} />
-                            </div>
-
-                            <div className="publication-tags">
-                                {paper.tags.map((tag) => <PaperTag key={tag} tag={tag} />)}
-                            </div>
-
-                            <div className="publication-links">
-                                {getPaperLinks(paper).map((link) => (
-                                    <a key={link.key} href={link.url} target="_blank" rel="noopener noreferrer">
-                                        {link.label}
-                                    </a>
-                                ))}
-                                {paper.links.msg && (
-                                    <div className={"publications-msg"}>{paper.links.msg}</div>
+                            <div className="publication-content">
+                                <VenueTags venues={paper.venues} />
+                                {title}
+                                {paper.authors.length > 0 && (
+                                    <div className="publication-authors"><AuthorList authors={paper.authors} /></div>
+                                )}
+                                <div className="publication-role">{isChinese ? paper.role : paper.roleEn}</div>
+                                <p className="publication-abstract">{isChinese ? paper.abstract : paper.abstractEn}</p>
+                                <div className="publication-tags">
+                                    {paper.tags.map((tag) => <PaperTag key={tag} tag={tag} />)}
+                                </div>
+                                {links.length > 0 && (
+                                    <div className="publication-links">
+                                        {links.map((link) => (
+                                            <a key={link.key} href={link.url} target="_blank" rel="noopener noreferrer">
+                                                {link.label}<ArrowUpRight size={13} strokeWidth={1.8} aria-hidden="true" />
+                                            </a>
+                                        ))}
+                                    </div>
                                 )}
                             </div>
-                        </div>
-                    </div>
-                ))}
+                        </article>
+                    );
+                })}
             </div>
-        </div>
+        </section>
     );
 }

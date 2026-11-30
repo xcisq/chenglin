@@ -1,71 +1,78 @@
-import React from 'react';
-import face from '../assets/face.webp';
-import "../css/Hero.css"
-import { FaGithub, FaTwitter, FaLinkedin } from "react-icons/fa";
-import { MdEmail } from "react-icons/md";
-import { FaGoogleScholar,FaSquareXTwitter } from "react-icons/fa6";
-// import cv from "../assets/longling_cv.pdf"
-import { BiSolidNote } from "react-icons/bi";
+import { FileText, Mail } from "lucide-react";
+import profile from "../assets/profile-lifestyle.webp";
+import { useLanguage } from "../context/useLanguage";
+import "../css/Hero.css";
 
-function Hero() {
-    const links = [
-        { icon: <MdEmail />, url: "mailto:lucyling0224@gmail.com" },
-        { icon: <FaGithub />, url: "https://github.com/LucyLing24" },
-        { icon: <FaGoogleScholar />, url: "https://scholar.google.com/citations?user=YOUR_ID&user=wsRlBO4AAAAJ" },
-        { icon: <FaSquareXTwitter />, url: "https://x.com/LucyLing24" },
-        { icon: <FaLinkedin />, url: "https://linkedin.com/in/lucyling24" },
-        { icon: <BiSolidNote />, url: "https://www.xiaohongshu.com/user/profile/5d993e4f0000000001007c11" },
-    ];
+const copy = {
+    zh: {
+        page: "个人主页",
+        updated: "更新于 2026.11",
+        degree: "数据科学理学硕士",
+        school: "香港中文大学（深圳）",
+        interests: ["Agent 与 AI 产品", "大模型评测", "前后端开发"],
+        direction: "研究与实践方向",
+        alt: "徐程林在林荫道旁的生活照",
+        cv: "下载简历",
+        contact: "邮件联系",
+        filename: "Chenglin_Xu_CV.pdf",
+    },
+    en: {
+        page: "Personal homepage",
+        updated: "Updated Nov 2026",
+        degree: "M.Sc. in Data Science",
+        school: "The Chinese University of Hong Kong, Shenzhen",
+        interests: ["Agent & AI products", "LLM evaluation", "Full-stack development"],
+        direction: "Research and engineering interests",
+        alt: "Chenglin Xu standing beside a tree-lined road",
+        cv: "Download CV",
+        contact: "Email me",
+        filename: "Chenglin_Xu_CV.pdf",
+    },
+};
+
+export default function Hero() {
+    const { language } = useLanguage();
+    const text = copy[language];
 
     return (
         <div className="hero-grid">
+            <div className="profile-topline">
+                <span>{text.page}</span>
+                <span>{text.updated}</span>
+            </div>
             <div className="hero-left">
-                <img
-                    src={face}
-                    alt="Profile"
-                    className="profile-pic"
-                />
+                <div className="profile-photo-frame">
+                    <img src={profile} alt={text.alt} className="profile-pic" width={960} height={1200} fetchPriority="high" />
+                </div>
                 <div className="hero-meta">
-                    <div className="meta-name">Long Ling 凌珑</div>
-                    Ph.D. Student @ Tongji & SII
-                    <div className="meta-description">
-                        <div>🤍 Human-centered AI Researcher</div>
-                        <div>🎐 Design Engineer</div>
-                        <div>💻 Full-stack Developer</div>
+                    <div className="meta-name">
+                        <h1 lang="zh-CN">徐程林</h1>
+                        <span className="meta-name-en">Chenglin Xu</span>
                     </div>
-                    {/* <div className="meta-link">
-                        <a className="meta-linkitem"
-                           href="https://lucy-ling.com/"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                        >Portfolio</a>
-                        <a
-                            className="meta-linkitem"
-                            href={cv}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            CV
-                        </a>
-                    </div> */}
-                    <div className="contact-small">
-                        {links.map((item, index) => (
-                            <a
-                                key={index}
-                                href={item.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="icon-link"
-                            >
-                                {item.icon}
-                            </a>
+                    <p className="profile-identity">
+                        <strong>{text.degree}</strong>
+                        <span>{text.school}</span>
+                    </p>
+                    <div className="meta-description" aria-label={text.direction}>
+                        {text.interests.map((interest, index) => (
+                            <div key={interest}>
+                                <span className="research-index">0{index + 1}</span>
+                                <span>{interest}</span>
+                            </div>
                         ))}
                     </div>
-                    <div className="small-text">Last Updated Date: 2026/11/05</div>
+                    <div className="contact-small">
+                        <a className="icon-link icon-link-primary" href="/chenglin-xu-cv.pdf" download={text.filename}>
+                            <FileText size={16} strokeWidth={1.7} aria-hidden="true" />
+                            <span>{text.cv}</span>
+                        </a>
+                        <a className="icon-link icon-link-secondary" href="mailto:2207030217@s.upc.edu.cn">
+                            <Mail size={16} strokeWidth={1.7} aria-hidden="true" />
+                            <span>{text.contact}</span>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
     );
 }
-
-export default Hero;

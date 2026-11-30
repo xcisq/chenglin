@@ -1,44 +1,31 @@
-import React, { useEffect } from "react";
-import { useLocation } from "react-router-dom";
 import Hero from "../components/Hero";
 import About from "../components/About";
-import News from "../components/News.jsx";
+import News from "../components/News";
 import Publications from "../components/Publications";
 import Internship from "../components/Internship";
-// import Education from "../components/Education.jsx";
-import SelectedAwards from "../components/SelectedAwards.jsx";
-import More from "../components/More.jsx";
-import Visitor from "../components/Visitor.jsx";
+import Education from "../components/Education";
+import SelectedAwards from "../components/SelectedAwards";
+import More from "../components/More";
+import Footer from "../components/Footer";
 
 export default function Home() {
-    const { hash } = useLocation();
-
-    useEffect(() => {
-        if (!hash) return;
-        const target = document.getElementById(decodeURIComponent(hash.slice(1)));
-        if (!target) return;
-        // Wait a frame so the section exists at its final position after route change.
-        const frame = requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
-        return () => cancelAnimationFrame(frame);
-    }, [hash]);
-
     return (
-        <div className="main-layout">
-            <div className="left-hero">
+        <div className="main-layout" id="top">
+            <aside className="left-hero" aria-label="个人资料">
                 <Hero />
-            </div>
-            <div className="right-content">
-                <div style={{margin: "2rem"}}>
+            </aside>
+            <main className="right-content">
+                <div className="content-inner">
                     <About />
                     <News />
                     <Publications />
                     <Internship />
-                    {/* <Education /> */}
+                    <Education />
                     <SelectedAwards />
                     <More />
                 </div>
-                <Visitor />
-            </div>
+                <Footer />
+            </main>
         </div>
     );
 }

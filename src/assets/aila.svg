@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">AILA 自动化提示词优化流程</title>
+  <desc id="desc">错误归因、策略生成、多版本评测和早停选优组成的自动迭代流程，核心任务准确率由百分之六十五提升至百分之九十二。</desc>
+  <rect width="1200" height="800" fill="#f8f6fc"/>
+  <g font-family="PingFang SC, Noto Sans CJK SC, sans-serif">
+    <text x="72" y="86" font-size="24" font-weight="600" fill="#645790" letter-spacing="3">AILA · AGENTIC WORKFLOW</text>
+    <text x="72" y="150" font-size="48" font-weight="700" fill="#292631">让每一次优化，都有评测依据</text>
+    <text x="72" y="198" font-size="25" fill="#746e81">确定性任务引擎 × Agent 语义决策</text>
+
+    <g fill="#ffffff" stroke="#ddd6ef" stroke-width="2">
+      <rect x="72" y="278" width="222" height="132" rx="18"/>
+      <rect x="354" y="278" width="222" height="132" rx="18"/>
+      <rect x="636" y="278" width="222" height="132" rx="18"/>
+      <rect x="918" y="278" width="210" height="132" rx="18"/>
+    </g>
+    <g fill="#938bc6">
+      <circle cx="108" cy="314" r="14"/>
+      <circle cx="390" cy="314" r="14"/>
+      <circle cx="672" cy="314" r="14"/>
+      <circle cx="954" cy="314" r="14"/>
+    </g>
+    <g font-size="27" font-weight="650" fill="#332e3d">
+      <text x="100" y="366">错误归因</text>
+      <text x="382" y="366">策略生成</text>
+      <text x="664" y="366">并行评测</text>
+      <text x="946" y="366">早停选优</text>
+    </g>
+    <g fill="none" stroke="#938bc6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M304 344h32m-9-9 9 9-9 9"/>
+      <path d="M586 344h32m-9-9 9 9-9 9"/>
+      <path d="M868 344h32m-9-9 9 9-9 9"/>
+      <path d="M1022 432v70c0 26-21 47-47 47H183c-26 0-47-21-47-47v-48"/>
+      <path d="m127 463 9-9 9 9"/>
+    </g>
+    <text x="430" y="530" font-size="22" fill="#74658f">最优版本与历史结果进入下一轮</text>
+
+    <rect x="72" y="618" width="1056" height="112" rx="20" fill="#ece8f6"/>
+    <text x="110" y="665" font-size="22" fill="#6d6487">抖音电商帧意图检测 · 业务验收</text>
+    <text x="110" y="706" font-size="28" font-weight="650" fill="#332e3d">核心任务准确率</text>
+    <text x="762" y="696" font-size="56" font-weight="750" fill="#645790">65% → 92%</text>
+  </g>
+</svg>

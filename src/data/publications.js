@@ -1,611 +1,135 @@
+import ailaImage from "../assets/aila.svg";
+import ailaImageEn from "../assets/aila-en.svg";
+import mgalImage from "../assets/mgal.webp";
+import freeAiDrawImage from "../assets/free-ai-draw.webp";
+import paperdrawImage from "../assets/paperdraw.webp";
 
-import sketchar from "../assets/paper/sketchar.pdf";
-import sketchar_slide from "../assets/paper/sketchar_slide.pdf";
-import art from "../assets/paper/art.pdf";
-import brain from "../assets/paper/brain.pdf";
-import brain_slide from "../assets/paper/brain_slide.pdf";
-import clay from "../assets/paper/clay.pdf";
-import emo from "../assets/paper/emo.pdf";
-import flow from "../assets/paper/flow.pdf";
-import capace from "../assets/paper/capace.pdf";
-import future from "../assets/paper/future.pdf";
-import image from "../assets/paper/image.pdf";
-import lifeeling from "../assets/paper/lifeeling.pdf";
-import lifeeling_poster from "../assets/paper/lifeeling_poster.pdf";
-import tarot from "../assets/paper/tarot.pdf";
-import vistoria from "../assets/paper/vistoria.pdf";
-import chinese from "../assets/paper/chinese.pdf";
-import tuntun from "../assets/paper/tuntun.pdf";
-import tuntun_poster from "../assets/paper/tuntun_poster.pdf";
-import carbon_poster from "../assets/paper/carbon_poster.pdf";
-// import capace_slide from "../assets/paper/capace_slide.pdf";
-import cradle from "../assets/paper/cradle.pdf";
+export const MY_NAME = "Chenglin Xu";
 
-import sketchar_img from "../assets/paper_image/sketchar.webp";
-import future_img from "../assets/paper_image/future.webp";
-import art_img from "../assets/paper_image/art.webp";
-import capace_img from "../assets/paper_image/capace.webp";
-import tarot_img from "../assets/paper_image/tarot.webp";
-import clay_img from "../assets/paper_image/clay.webp";
-import chinese_img from "../assets/paper_image/chinese.webp";
-import emo_img from "../assets/paper_image/emo.webp";
-import image_img from "../assets/paper_image/image.webp";
-import flow_img from "../assets/paper_image/flow.webp";
-import tuntun_img from "../assets/paper_image/tuntun.webp";
-import brain_img from "../assets/paper_image/brain.webp";
-import vistoria_img from "../assets/paper_image/vistoria1.webp";
-import lifeeling_img from "../assets/paper_image/lifeeling.webp";
-import carbon_img from "../assets/paper_image/carbon.webp";
-import huabu_img from "../assets/paper_image/huabu.webp";
-import cradle_img from "../assets/paper_image/cradle1.webp";
-
-
-import clay_video from "../assets/video/clay.mp4";
-
-export const MY_NAME = "Long Ling";
-
-export const publications = [
+const publicationEntries = [
     {
-        id: "huabu",
-        title:
-            "Huabu: An AI-Native Canvas Workspace for Human-Agent Collaboration",
-        abstract:
-            "Huabu is an AI-native canvas workspace designed to support collaboration between humans and AI agents. Developed during my internship at Microsoft Research Asia, I contributed to building the system from 0 to 1, exploring new interaction paradigms for organizing knowledge, maintaining shared context, and enabling agents to take collaborative actions. Huabu aims to provide a shared workspace where humans and agents can collect what matters, organize it together, and act upon shared knowledge.",
-        authors: [
-            {
-                name: "Long Ling",
-                link: "https://lucy-ling.com",
-            },
-            {
-                name: "Microsoft Research Asia Staffs",
-                link: "https://github.com/microsoft/Huabu",
-            },
-        ],
-        venues: [
-            {
-                name: "Open-source Project",
-                type: "project",
-            },
-        ],
-        links: {
-            arxiv: "https://arxiv.org/pdf/2610.30893",
-            github: "https://github.com/microsoft/Huabu",
-            page: "https://microsoft.github.io/Huabu/",
-        },
-        image: huabu_img,
-        tags: [
-            "Selected",
-            "Agent Harness",
-            "Human-AI Collaboration",
-            "Cognitive Augmentation",
-            "System",
-            "Multimodal Interaction",
-        ]
+        id: "aila",
+        title: "AILA：自动化提示词优化系统",
+        titleEn: "AILA: Automated Prompt Optimization System",
+        abstract: "把错误分析、策略生成、多版本评测和早停选优连成自动迭代流程，让业务方能比较每次优化是否有效，并减少反复的人工试错。系统在抖音电商帧意图检测场景通过业务验收，核心任务准确率从 65% 提升到 92%。",
+        abstractEn: "AILA connects error analysis, strategy generation, parallel evaluation, and early-stopping selection in an automated iteration process. It helps business teams measure each prompt revision and reduce repetitive manual trial and error. The system passed acceptance testing for frame intent detection in Douyin E-commerce, improving core task accuracy from 65% to 92%.",
+        role: "字节跳动 DMC · 参与需求分析、指标定义、方案设计和 MVP 实现",
+        roleEn: "ByteDance DMC · Contributed to requirements analysis, metric definition, solution design, and MVP implementation",
+        authors: [],
+        venues: [{ name: "Agentic Workflow", type: "project" }],
+        links: {},
+        image: ailaImage,
+        imageEn: ailaImageEn,
+        imageWidth: 1200,
+        imageHeight: 800,
+        tags: ["Agent", "Prompt Optimization", "Evaluation", "Production"],
     },
     {
-        id: "cradle",
-        title:
-            "Cradle of Success: Fortune-Telling Stereotypes and Wishful Futures in the Age of Generative AI",
-        abstract:
-            "Cradle of Success is an interactive artwork that examines how human tendencies toward wishful thinking and stereotyping are transformed and amplified through interactions with Generative AI. Inspired by fortune-telling practices, the work explores how AI-generated predictions can reproduce and normalize societal stereotypes while shaping people's perceptions of possible futures. Through an interactive installation combining baby photographs, career symbols, AI-generated life trajectories, and fortune-inspired artifacts, this work invites reflection on the social implications of GenAI in personal and cultural contexts.",
+        id: "mgal",
+        title: "MGAL: A Multilingual Granularity-Aware Long-Context Benchmark",
+        titleEn: "MGAL: A Multilingual Granularity-Aware Long-Context Benchmark",
+        abstract: "从词、句、段落到全文，MGAL 用联合国多语言长文档检查模型的理解能力，帮助定位长文本中的具体错误。",
+        abstractEn: "MGAL uses multilingual long-form documents from the United Nations to test model understanding at word, sentence, paragraph, and document levels, helping identify where long-context comprehension breaks down.",
+        role: "第二作者 · 设计六种问题生成策略，负责词级评估与工程实现",
+        roleEn: "Second author · Designed six question-generation strategies and led word-level evaluation and engineering",
         authors: [
-            {
-                name: "Ray LC",
-                link: "https://raylc.org/",
-                role: "advisor",
-            },
-            {
-                name: "Bowen Liu",
-                link: "",
-            },
-            {
-                name: "Long Ling",
-                link: "https://lucy-ling.com",
-            },
-            {
-                name: "Sijia Liu",
-                link: "https://starliusijia.com/",
-            },
+            { name: "Chunhan Li" },
+            { name: "Chenglin Xu" },
+            { name: "Zongyang Zhang" },
+            { name: "Jiale Liu" },
+            { name: "Zhuoxi Rao" },
+            { name: "Xudong Jia" },
+            { name: "Junxiu He" },
+            { name: "Menglin Yang" },
+            { name: "Wenjuan Gong" },
+            { name: "Zhengzhe Liu" },
+            { name: "Chengwei Qin" },
         ],
-        venues: [
-            {
-                name: "C&C '26",
-                type: "conference",
-            },
-        ],
+        venues: [{ name: "ICML 2026", type: "conference" }],
         links: {
-            pdf: cradle,
-            acm: "https://dl.acm.org/doi/abs/10.1145/3803784.3809265",
+            arxiv: "https://arxiv.org/abs/2608.20853",
+            pdf: "https://arxiv.org/pdf/2608.20853",
+            openreview: "https://openreview.net/forum?id=RdLSJ5CJsr",
         },
-        pages: [
-            {label: "Artwork Page", url: "https://recfreq.wordpress.com/portfolio/cradle-of-success/"},
-            {label: "GenAI Fortune Telling Series", url: "https://recfro.github.io/fortune-telling/"},
-        ],
-        exhibitions: [
-            {title: "ACM Creativity & Cognition Art Gallery", place: "Central Saint Martins, London, UK", date: "13–17 Jul 2026", url: "https://cc.acm.org/2026/photos/"},
-            {title: "Dreamscapes", place: "Hong Kong Arts Centre", date: "27 Feb – 10 Mar 2026", url: "https://dreamscapeshk.wordpress.com/2026/01/30/cradle-of-success/"},
-            {title: "Singing Waves Gallery", place: "School of Creative Media, City University of Hong Kong", date: "19–26 Dec 2025"},
-        ],
-        related: ["chinese", "tarot"],
-        image: cradle_img,
-        tags: [
-            "Human-AI Collaboration",
-            "Affective Computing",
-            "Cultural & Philosophical",
-            "Understanding People",
-        ],
+        image: mgalImage,
+        imageWidth: 927,
+        imageHeight: 1200,
+        tags: ["Long Context", "Multilingual", "Benchmark", "LLM Evaluation"],
     },
     {
-        id: "clayscape",
-        title:
-            "ClayScape: A GenAI-Supported Workflow for Designing Chinese Style Ceramics with Clay 3D Printing",
-        abstract: "Chinese ceramic-making involves complex and interdependent steps, making it technically demanding and time-consuming. Digital fabrication methods attempt to make the process more efficient, but for craft-creators, technical barriers such as CAD and CAM skills remain major obstacles. To reducing technical barriers for crafts-people, two co-authors first collaboratively designed a workflow that enables craft-artists to sketch out their design, actualize the design by prompting GenAI, then convert the design into ceramic crafts by clay 3D printing and hand glazing. We evaluated the workflow with an empirical study of four ceramic creators using the tool in real-life settings. The findings show that beginner creators benefited from accessible entry points into the creative process, whereas experienced artists reflected critically on the balance between digital fabrication skills and traditional crafts. This work demonstrates how ideas can be transformed into physical forms through human-AI design and digital fabrication hybrid workflows.",
-        authors: [
-            {name: "Sijia Liu",link: "https://starliusijia.com/"},
-            {name: "Hoi Ching Silvester Mok",link: "https://www.silvestermok.com/biography"},
-            {name: "Long Ling", link: "https://lucy-ling.com"},
-            {name: "Tobias Klein", link: "https://www.tobiasklein.ws/"},
-            {name: "Ray LC", link: "https://raylc.org/", role: "advisor"},
-        ],
-        venues: [
-            {name: "DIS '26", type: "conference"},
-        ],
+        id: "free-ai-draw",
+        title: "XAI Board：智能绘图工作台",
+        titleEn: "XAI Board: Intelligent Drawing Workspace",
+        abstract: "把白板、流程图、思维导图和 AI 生成放在同一个可编辑画布里。基于 Drawnix 扩展 AutoDraw 和可编辑导入，并打通本地任务提交、状态轮询与产物下载。",
+        abstractEn: "XAI Board brings a whiteboard, flowcharts, mind maps, and AI generation into one editable canvas. Built on Drawnix, it adds AutoDraw and editable imports, with a local backend flow for task submission, status polling, and artifact downloads.",
+        role: "个人全栈项目 · 基于 Drawnix 二次开发",
+        roleEn: "Personal full-stack project · Built on Drawnix",
+        authors: [],
+        venues: [{ name: "Full-stack Project", type: "project" }],
         links: {
-            acm: "https://doi.org/10.1145/3800645.3812941",
-            pdf: clay,
-            arxiv: "https://arxiv.org/abs/2604.25657",
-            video: clay_video,
+            github: "https://github.com/xcisq/free-ai-draw",
         },
-        pages: [
-            {label: "Project Page", url: "https://recfro.github.io/clayscape/"},
-        ],
-        image: clay_img,
-        tags: ["Selected","Human-AI Collaboration", "Creativity Support", "Cultural & Philosophical","Digital Fabrication"]
-    },
-
-        {
-        id: "chinese",
-        title:
-            "\"Re-Tell the Fortune so I Can Believe It\": How Chinese User Communities Engage with and Interpret GenAI-based Fortune Telling",
-        abstract: "People traditionally divine the future by interpreting natural phenomena as oracular signals, especially in societies adhering to traditional beliefs like China. With the advent of Generative AI (GenAI), people gain access to new ways of probing digital oracles for predicting the future. To understand how people use and interpret GenAI for divination in China, we interviewed 22 participants who habitually use GenAI platforms for fortune-telling, complemented by a three-week digital ethnography with 1,842 community posts. Qualitative analysis showed that people who seek psychological comfort are particularly receptive to GenAI-based decision-making. Users valued GenAI's accessibility, convenience, and efficiency while perceiving its lack of spiritual mystique. We observed community dynamics forming around GenAI tools, where users reinforce interpretations by sharing and discussing with each other, repeating queries until responses align with expectations. Our work uncovers how AI technologies change the way people and communities engage in traditional cultural practices while yearning for the same goals.",
-        authors: [
-            {name: "Long Ling", link: "https://lucy-ling.com"},
-            {name: "Xiyu Zheng"},
-            {name: "Gengchen Cao"},
-            {name: "Ray LC", link: "https://raylc.org/", role: "advisor"},
-        ],
-        venues: [
-            {name: "CSCW '26", type: "conference"},
-        ],
-        links: {
-            acm: "https://doi.org/10.1145/3816988",
-            pdf: chinese,
-            arxiv: "https://arxiv.org/abs/2603.27784",
-        },
-        pages: [
-            {label: "Project Page", url: "https://recfro.github.io/fortune-telling/"},
-        ],
-        award: "Honorable Mention Award at CSCW 2026 (top 3% of submissions)",
-        related: ["cradle", "tarot"],
-        image: chinese_img,
-        tags: ["Selected", "Honorable Mention", "Human-AI Collaboration", "Cultural & Philosophical","Understanding People"]
+        image: freeAiDrawImage,
+        imageWidth: 1200,
+        imageHeight: 620,
+        tags: ["React", "Drawnix", "AutoDraw", "Full-stack"],
     },
     {
-        id: "capace",
-        title:
-            "Capace: A Head-Mounted Haptic System for Attention Regulation in Adults with Deficit/Hyperactivity Disorder (ADHD)",
-        abstract: "Regulating attention is a primary challenge for adults with Attention-Deficit/Hyperactivity Disorder (ADHD). Current technological aids, such as smartphone apps or wrist-worn wearables, often introduce visual distractions that undermine their intended purpose. Thus, we conducted formative studies involving 124 survey participants, 12 adults with ADHD, and 4 clinicians, which confirmed the need for non-visual, embodied, and in-situ interventions. Building on these insights, we present CaPace, a novel head-mounted wearable system that provides real-time, context-aware vibrotactile biofeedback cues to support focus. We evaluated CaPace in 2 within-group experiments with 10 adults with ADHD, assessing the comprehensibility of its haptic cues and the user experience. Our work contributes to an understanding of the design space and feasibility of using on-head haptics for attention, inspiring future explorations of embodied interfaces for cognitive support.",
+        id: "paperdraw",
+        title: "PaperDraw: Intelligent Generation System for Scientific Publications Pipeline Diagrams",
+        titleEn: "PaperDraw: Intelligent Generation System for Scientific Publications Pipeline Diagrams",
+        abstract: "结合 LLM、多目标几何优化和 RAG，生成可编辑的科研框架图，减少绘图过程中反复的布局和连线调整。",
+        abstractEn: "PaperDraw combines LLMs, multi-objective geometric optimization, and RAG to generate editable scientific pipeline diagrams, reducing repetitive layout and edge-routing work.",
+        role: "第三作者（学生二作）· 负责布局与连线优化、样式检索和前端实现",
+        roleEn: "Third author (second student author) · Worked on layout and edge-routing optimization, style retrieval, and frontend implementation",
         authors: [
-            {name: "Long Ling", link: "https://lucy-ling.com",role: "first"},
-            // {name: "Yike Wang", link: "https://yikewanguk.github.io/",role: "first"},
-            // {name: "Jiaying Lei"},
-            {name: "Nan Cao", link: "https://www.nancao.org/", role: "advisor"},
+            { name: "Xin Li" },
+            { name: "Jixiu Liao" },
+            { name: "Chenglin Xu" },
+            { name: "Xianzheng Pang" },
         ],
-        venues: [
-            {name: "Master Thesis", type: "project"},
-        ],
+        venues: [{ name: "Visual Informatics · 2026", type: "journal" }],
         links: {
-            // acm: "https://dl.acm.org/doi/abs/10.1145/3677102",
-            // pdf: capace,
-            thesis: capace,
-            // slide:capace_slide,
-            // arxiv: "https://arxiv.org/abs/2508.12333",
-            // video: "https://dl.acm.org/doi/suppl/10.1145/3677102/suppl_file/v8chip337.mp4",
-            // msg: "🚧 Video coming soon...",
+            doi: "https://doi.org/10.1016/j.visinf.2026.100333",
+            page: "https://www.sciencedirect.com/science/article/pii/S2468502X2600029X",
         },
-        image: capace_img,
-        tags: ["Cognitive Augmentation","Machine Learning", "Embodied Interaction","System"]
+        image: paperdrawImage,
+        imageWidth: 848,
+        imageHeight: 1200,
+        tags: ["LLM", "Visualization", "Multi-objective Optimization", "RAG"],
     },
-    {
-        id: "vistoria",
-        title:
-            "Vistoria: A Multimodal System to Support Fictional Story Writing through Instrumental Image-Text Co-Editing",
-        abstract: "Humans think visually—we remember in images, dream in pictures, and use visual metaphors to communicate. Yet, most creative writing tools remain text-centric, limiting how authors develop ideas. We present Vistoria, a system for synchronized text-image co-editing in fictional story writing that treats visuals and text as co-equal narrative materials. A formative Wizard-of-Oz co-design study with 10 story writers revealed how sketches, images, and annotations serve as essential instruments for ideation and organization. Drawing on theories of Instrumental Interaction and Structural Mapping, Vistoria introduces multimodal operations-lasso, collage, filters, and perspective shifts that enable seamless narrative exploration across modalities. A controlled study with 12 participants shows co-editing enhances expressiveness, immersion, and collaboration, enabling writers to explore divergent directions, embrace serendipitous randomness, and trace evolving storylines. While multimodality increased cognitive demand, participants reported stronger authorship and agency. These findings demonstrate multimodal co-editing expands creative potential by balancing abstraction and concreteness in narrative development.",
-        authors: [
-            {name: "Kexue Fu",link:"https://fukexuexue.github.io/", role: "first"},
-            {name: "Jingfei Huang",link:"https://www.jingfeihuang.com/", role: "first"},
-            {name: "Long Ling", link: "https://lucy-ling.com",role: "first"},
-            {name: "Sumin Hong",link: "https://suminhong.me/"},
-            {name: "Yihang Zuo",link: "https://zyh0911.github.io/"},
-            {name: "Ray LC", link: "https://raylc.org/", role: "advisor"},
-            {name: "Toby Jia-Jun Li", link: "https://toby.li/", role: "advisor"},
-        ],
-        venues: [
-            {name: "CHI '26", type: "conference"},
-        ],
-        links: {
-            acm: "https://doi.org/10.1145/3772318.3790400",
-            pdf: vistoria,
-            github:"https://github.com/zyh0911/CHI26-Visual_Instruments",
-            arxiv: "https://arxiv.org/abs/2509.13646",
-            short: "https://www.youtube.com/watch?v=FppAZnPdIFU",
-            video:"https://www.youtube.com/watch?v=iAYFP2z5GLI",
-            demo:"https://www.youtube.com/watch?v=JWaj2VJG5lU"
-        },
-        pages: [
-            {label: "Project Page", url: "https://fukexuexue.github.io/Vistoria-CHI2026/"},
-            {label: "Studio Page", url: "https://recfro.github.io/vistoria/"},
-        ],
-        youtube: "eRxAIY3IMwM",
-        image: vistoria_img,
-        tags: ["Selected","Human-AI Collaboration","Creativity Support", "Multimodal Interaction","System"]
-    },
-
-    {
-        id: "tuntun",
-        title:
-            "TunTun Diary: Exploring AI-Generated Storytelling and Virtual Companionship for Nightmare Relief",
-        abstract: "Nightmares disrupt sleep and heighten daytime anxiety, yet therapeutic support is often hard to access due to limited clinician availability, cost, and clinical framing. We propose TunTun Diary, a mobile game in which an alien puppy named TunTun “eats” players’ nightmares and returns gentle, comic-style retellings. The system uses generative AI to reinterpret users' nightmare descriptions into positive narratives. Through simple text-based dream input and playful pet interactions, players form an emotional bond with TunTun as a safe and supportive companion for coping with negative dreams. In a preliminary deployment with 20 young adults, participants reported emotional relief and increased comfort after engaging with TunTun’s transformed dream comics, often describing the experience as both soothing and playful. These findings highlight how integrating therapy-inspired reframing with interactive storytelling and virtual companionship can lower barriers to everyday emotional support. By illustrating a novel application of AI-based visual storytelling in game contexts, TunTun Diary opens opportunities for future research at the intersection of visual computing, affective interaction, and game design.",
-        authors: [
-            {name:"Zixin Wang",link: "https://zixin-wang.netlify.app/"},
-            {name:"Shan Luo",link: "https://luoshan-home.vercel.app/index.html"},
-            {name:"Siyu Tian"},
-            {name: "Yunxi Cai"},
-            {name: "Long Ling", link: "https://lucy-ling.com"},
-            {name: "Muhan Xu"},
-            {name: "Jiaxing Yu"},
-            {name: "Guanting Lu"},
-            {name:"Jiajing Zhu"},
-            {name: "Liping Luo"}
-        ],
-        venues: [
-            {name: "Siggraph Asia '25 Poster", type: "conference"}
-        ],
-        links: {
-            acm: "https://dl.acm.org/doi/abs/10.1145/3757374.3771484",
-            pdf: tuntun,
-            poster:tuntun_poster
-        },
-        image:tuntun_img,
-        tags: ["Human-AI Collaboration","Affective Computing","System"]
-    },
-
-    {
-        id: "emo",
-        title:
-            "Emoticrafter: Text-to-emotional-image generation based on valence-arousal model",
-        abstract: "Recent research shows that emotions can enhance users' cognition and influence information communication. While research on visual emotion analysis is extensive, limited work has been done on helping users generate emotionally rich image content. Existing work on emotional image generation relies on discrete emotion categories, making it challenging to capture complex and subtle emotional nuances accurately. Additionally, these methods struggle to control the specific content of generated images based on text prompts. In this work, we introduce the new task of continuous emotional image content generation (C-EICG) and present EmotiCrafter, an emotional image generation model that generates images based on text prompts and Valence-Arousal values. Specifically, we propose a novel emotion-embedding mapping network that embeds Valence-Arousal values into textual features, enabling the capture of specific emotions in alignment with intended input prompts. Additionally, we introduce a loss function to enhance emotion expression. The experimental results show that our method effectively generates images representing specific emotions with the desired content and outperforms existing techniques.",
-        authors: [
-            {name: "Shengqi Dang",link: "https://dangsq.github.io/#/",role: "first" },
-            {name: "Yi He",link: "https://scholar.google.com/citations?user=NC_b_pUAAAAJ&hl=zh-CN",role: "first" },
-            {name: "Long Ling", link: "https://lucy-ling.com"},
-            {name: "Ziqing Qian"},
-            {name: "Nanxuan Zhao",link: "https://www.nxzhao.com/"},
-            {name: "Nan Cao", link: "https://www.nancao.org/", role: "advisor"},
-        ],
-        venues: [
-            {name: "ICCV '25", type: "conference"},
-        ],
-        links: {
-            // acm: "https://dl.acm.org/doi/abs/10.1145/3678884.3681846",
-            pdf: emo,
-            demo: "https://huggingface.co/spaces/idvxlab/EmotiCrafter-Demo",
-            arxiv: "https://arxiv.org/pdf/2501.05710?",
-            code: "https://github.com/idvxlab/EmotiCrafter?tab=readme-ov-file"
-        },
-        image: emo_img,
-        tags: ["Selected","Computer Vision","Affective Computing","Machine Learning"]
-    },
-
-    {
-        id: "image",
-        title:
-            "\"An Image of Ourselves in Our Minds\": How College-educated Online Dating Users Construct Profiles for Effective Self Presentation",
-        abstract: "Online dating is frequently used by individuals looking for potential relationships and intimate connections. Central to dating apps is the creation and refinement of a dating profile, which represents the way individuals desire to present themselves to potential mates, while hiding information they do not care to share. To investigate the way frequent users of dating apps construct their online profiles and perceive the effectiveness of strategies taken in making profiles, we conducted semi-structured interviews with 20 experienced users who are Chinese college-educated young adults and uncovered the processes and rationales by which they make profiles for online dating, particularly in selecting images for inclusion. We found that participants used idealized photos that exaggerated their positive personality traits, sometimes traits that they do not possess but perceive others to desire, and sometimes even traits they wish they had possessed. Users also strategically used photos that show personality and habits without showing themselves, and often hid certain identifying information to reduce privacy risks. This analysis signals potential factors that are key in building online dating profiles, providing design implications for systems that limit the use of inaccurate information while still promoting self-expression in relationship platforms.",
-        authors: [
-            {name: "Fan Zhang",link:"https://gracezhangfan.com/"},
-            {name: "Yun Chen"},
-            {name: "XiaoKe Zeng", link: "https://zx-ke.com/"},
-            {name: "Tianqi Wang"},
-            {name: "Long Ling", link: "https://lucy-ling.com"},
-            {name: "Ray LC", link: "https://raylc.org/", role: "advisor"},
-        ],
-        venues: [
-            {name: "CSCW '25", type: "conference"},
-            {name: "PACM HCI", type: "journal"},
-        ],
-        links: {
-            acm: "https://dl.acm.org/doi/abs/10.1145/3710929",
-            pdf: image,
-            arxiv: "https://arxiv.org/pdf/2502.11430",
-        },
-        related: ["carbon"],
-        image: image_img,
-        tags: ["Cultural & Philosophical","Understanding People"]
-    },
-    {
-        id: "brain",
-        title:
-            "Brain Cache: Generative AI as a Cognitive Exoskeleton for Externalizing, Structuring, and Activating Knowledge",
-        abstract: "The cognitive entropy of the information age manifests as memory overload, fragmented thinking, and inaccessible knowledge when needed. This paper proposes Brain Cache, a Generative AI-powered cognitive exoskeleton acting as a second brain for humans. It achieves cognitive augmentation through three mechanisms: externalizing biological memory via personal knowledge repositories, structuring fragmented insights into semantic networks, and activating knowledge through contextual interaction and recommendation. The study establishes a theoretical framework for human-AI cognitive symbiosis while examining technical implementation challenges and risks of algorithmic dependency in long-term usage.",
-        authors: [
-            {name: "Long Ling", link: "https://lucy-ling.com"},
-        ],
-        venues: [
-            {name: "CHI Workshop '25", type: "workshop"}
-        ],
-        links: {
-            slide:brain_slide,
-            pdf: brain,
-            github:"https://generativeaiandhci.github.io/papers/2025/genaichi2025_51.pdf",
-        },
-        image: brain_img,
-        tags: ["Human-AI Collaboration","Creativity Support","Cognitive Augmentation"]
-    },
-    {
-        id: "sketchar",
-        title:
-            "Sketchar: Supporting Character Design and Illustration Prototyping using Generative AI",
-        abstract: "Character design in games involves interdisciplinary collaborations, typically between designers who create the narrative content, and illustrators who realize the design vision. However, traditional workflows face challenges in communication due to the differing backgrounds of illustrators and designers, the latter with limited artistic abilities. To overcome these challenges, we created Sketchar, a Generative AI (GenAI) tool that allows designers to prototype game characters and generate images based on conceptual input, providing visual outcomes that can give immediate feedback and enhance communication with illustrators’ next step in the design cycle. We conducted a mixed-method study to evaluate the interaction between game designers and Sketchar. We showed that the reference images generated in co-creating with Sketchar fostered refinement of design details and can be incorporated into real-world workflows. Moreover, designers without artistic backgrounds found the Sketchar workflow to be more expressive and worthwhile. This research demonstrates the potential of GenAI in enhancing interdisciplinary collaboration in the game industry, enabling designers to interact beyond their own limited expertise.",
-        authors: [
-            {name: "Long Ling", link: "https://lucy-ling.com", role: "first"},
-            {name: "Xinyi Chen", link: "https://scholar.google.ch/citations?user=OP8pYSEAAAAJ&hl=en", role: "first"},
-            {name: "Ruoyu Wen", link: "https://playerinmetaverse.tech/", role: "first"},
-            {name: "Toby Jia-Jun Li", link: "https://toby.li/"},
-            {name: "Ray LC", link: "https://raylc.org/", role: "advisor"},
-        ],
-        venues: [
-            {name: "CHI Play '24", type: "conference"},
-            {name: "PACM HCI", type: "journal"},
-        ],
-        links: {
-            acm: "https://dl.acm.org/doi/abs/10.1145/3677102",
-            pdf: sketchar,
-            slide: sketchar_slide,
-            web:"https://lucyling24.github.io/sketchar/",
-            arxiv: "https://arxiv.org/abs/2508.12333",
-            video: "https://dl.acm.org/doi/suppl/10.1145/3677102/suppl_file/v8chip337.mp4",
-            code:"https://github.com/LucyLing24/sketchar-code"
-        },
-        pages: [
-            {label: "Studio Page", url: "https://recfro.github.io/sketchar/"},
-        ],
-        image: sketchar_img,
-        tags: ["Selected","Human-AI Collaboration", "Creativity Support", "Multimodal Interaction","System"]
-    },
-    {
-        id: "lifeeling",
-        title:
-            "LIFEELING: A \"Detox\" Metaphor-Based Fitness Tracking and Reminder Device Designed for the Elderly",
-        abstract: "With society aging, electronic wearable devices (EWDs) can be a viable option to promote healthy living among the elderly. However, these devices often present complex graphics, difficult interfaces, and inappropriate assistance features, which hinder their use by older individuals. To address this, we conducted a formative interview and found that the elderly need simple and positive signals, psychological support through objects, and guidance for preventing over-exercise in EWDs. Thus, we propose LIFEELING, a fitness tracking and reminder system that combines the traditional bracelet form factor with the prevalent concept of \"detoxification\" among the Chinese elderly. Additionally, LIFEELING can provide positive psychological sustenance using the metaphor of \"detoxification\" and mimic design. Meanwhile, it can monitor the user's heart rate and assist with breathing adjustments. A preliminary study helps us understand how the elderly perceive it and better position our contributions.",
-        authors: [
-            {name: "Long Ling", link: "https://lucy-ling.com"},
-            {name:"Xiyu Zheng"},
-            {name:"Jiayu Pan"},
-            {name:"Hao Chen"},
-            {name: "Yuting Diao",link: "https://scholar.google.com/citations?user=hjUxk0oAAAAJ&hl=en"},
-            {name: "Guanhong Liu", link: "https://www.liuguanhong.net/", role: "advisor"},
-        ],
-        venues: [
-            {name: "CSCW Companion '24", type: "conference"},
-        ],
-        links: {
-            acm: "https://dl.acm.org/doi/abs/10.1145/3678884.3681846",
-            pdf: lifeeling,
-            // arxiv: "https://arxiv.org/abs/2508.12333",
-            poster:lifeeling_poster
-        },
-        image: lifeeling_img,
-        tags: ["Affective Computing", "Cognitive Augmentation","Embodied Interaction"]
-    },
-    {
-        id: "carbon",
-        title:
-            "CARBON COPY",
-        abstract: "In our rapidly advancing technological landscape, generative artificial intelligence (GenAI) is transforming human-AI interactions across various domains. The viral sensation of ChatGPT and GenAI's role in content creation has captured widespread attention. However, AI's ability to generate convincing yet fictitious images, videos, texts, and voices presents a significant challenge. This deception complicates distinguishing authentic human content from AI-generated forgeries and highlights the increasing importance of verifying online identities, particularly in mobile dating, for safety and trust as AI technology advances and detecting false content becomes more difficult. Consumers often fail to recognize fake AI-generated information, such as fake news or social media profiles, leading to misinformation and security risks. The proliferation of fake accounts with AI-synthesized faces on platforms like Facebook and LinkedIn exemplifies these challenges.\n" +
-            "\n" +
-            "Thus, we delve into the fusion of human creativity and AI’s generative power, using the fake dating website\"Carbon Copy Dating\" to critically assess the influence of GenAI in shaping social interactions within human communities. Drawing on insights from seasoned dating app users, we crafted a model for a fake dating platform, powered by GenAI-generated profiles. Our methodology commenced with an analysis of existing user profile texts, leveraging AI to emulate these narratives’ style and substance. This process involved generating textual content throughChatGPT and creating visual profiles using advanced generative models like Stable Diffusion (SD) and Midjourney (MJ). This AI-driven approach ensures that the generated profiles maintain authenticity and relevance to potential users’ expectations. ",
-        authors: [
-            {name: "Long Ling", link: "https://lucy-ling.com"},
-            {name: "XiaoKe Zeng", link: "https://zx-ke.com/"},
-            {name: "Ray LC", link: "https://raylc.org/", role: "advisor"},
-        ],
-        venues: [
-            {name: "20th Athens Digital Arts Festival", type: "exhibition"},
-        ],
-        links: {
-            demo: "https://carboncopydating.github.io/carboncopydating/",
-            poster: carbon_poster,
-        },
-        pages: [
-            {label: "Studio Page", url: "https://recfro.github.io/carbon-copy/"},
-            {label: "Instagram Profiles", url: "https://www.instagram.com/carbon_copy_date/"},
-        ],
-        exhibitions: [
-            {title: "20th Athens Digital Arts Festival", place: "Athens, Greece", date: "2024", url: "https://2024.adaf.gr/artworks/carbon-copy/"},
-            {title: "Beyond Human Spaces", place: "PMQ, Hong Kong", url: "https://sites.google.com/view/beyondhumanspaces/"},
-        ],
-        related: ["image"],
-        image: carbon_img,
-        tags: ["Human-AI Collaboration", "Affective Computing","Cultural & Philosophical","System"]
-    },
-    {
-        id: "flow",
-        title:
-            "FLOW: Filtering and LSTM-based Optimization for Web Browser Interactions",
-        abstract: "Web browsers have become an indispensable tool for human-computer interactions across various platforms. However, interactive performance (e.g the immediacy of interaction, the accuracy of interaction data) in browser-based apps can be hindered by hardware limitations and network delays, resulting in unwanted jitter and input signal delays that negatively impact the user experience. To tackle these challenges, we propose a novel approach that leverages effective filtering algorithms and lightweight machine learning models. By integrating the 1 euro filter and Long Short-Term Memory (LSTM) algorithm, we successfully optimize the accuracy of Mediapipe-based gesture interactions and TUIO-based tangible interactions within web browsers. Our findings demonstrate that this combined approach not only enhances input signal accuracy but also ensures seamless and highly responsive web browser interactions.",
-        authors: [
-            {name:"Dongyijie Pan",link: "https://primopan.github.io/about/"},
-            {name:"Zhengnan Li"},
-            {name: "Long Ling", link: "https://lucy-ling.com"},
-            {name:"Guangzheng Fei"},
-        ],
-        venues: [
-            {name: "Chinese CHI '23", type: "conference"}
-        ],
-        links: {
-            acm: "https://dl.acm.org/doi/abs/10.1145/3629606.3629611",
-            pdf: flow,
-        },
-        image:flow_img,
-        tags: ["Multimodal Interaction"]
-    },
-
-    {
-        id: "tarot",
-        title:
-            "\"The answer is already in my mind\": How People Tell Their Own Fortunes Using GenAI for Personal Confirmation and Expression",
-        abstract: "People want to predict their futures with divination, which frequently guides their actions with a spiritual rationale, providing comfort for certain outcomes, or amusement for unexpected predictions. Seers often use technologies like tarot cards and Ouija boards to engage people during the fortune-telling process, but recent advances in natural-language-based systems have provided alternative means to interact with data-sources for spiritual prediction-making. To understand the ways people read and express their own futures with GenAI tools, we conducted a workshop (N=44) where participants probed GenAI tools for tarot-based divination, then expressed that future textually and visually using GenAI. We found that participants co-constructed spiritual belief with GenAI for self-reflection, paying selective attention to self-confirming predictions. They then co-created future-self narratives by strategically prompting for visual representations based on desired outcomes. This work shows how people actively negotiate meaning with technology rather than passively accept predictions in applications related to spiritual aims.",
-        authors: [
-            {name: "Long Ling", link: "https://lucy-ling.com"},
-            {name: "Qi Gong", link: "https://scholar.google.ch/citations?hl=en&user=UmuqMoMAAAAJ"},
-            {name: "Xiyu Zheng"},
-            {name: "Ray LC", link: "https://raylc.org/", role: "advisor"},
-        ],
-        venues: [
-            {name: "Work In Progress", type: "wip"},
-        ],
-        links: {
-            // acm: "https://dl.acm.org/doi/abs/10.1145/3677102",
-            pdf: tarot,
-            // arxiv: "https://arxiv.org/abs/2508.12333",
-            // video: "https://dl.acm.org/doi/suppl/10.1145/3677102/suppl_file/v8chip337.mp4",
-            // msg: "🚧 Video coming soon...",
-        },
-        related: ["chinese", "cradle"],
-        image: tarot_img,
-        tags: ["Selected","In Submission","Human-AI Collaboration", "Cultural & Philosophical","Understanding People"]
-    },
-    {
-        id: "art",
-        title:
-            "Somewhere in between the Latent Space: Theoretical and Technological Perspectives on the Status of AI Art",
-        abstract: "Situated at the convergence of computational creativity, machine learning, and art, AI Art has experienced significant growth in popularity and is now widely regarded as a leading medium among artists. Despite growing attention to its potentialities, it has also raised philosophical, ethical, and legal issues. However, a systematic review of how and to what extent AI shapes artistic creation is lacking, as is an in-depth analysis of the technologies being used. To address these gaps, we surveyed 143 papers and artworks, presenting a multi-perspective survey considering both theoretical and technological issues. On the theoretical side, we identified 5 research threads frequently debated in the literature. On the technological side, we constructed a design taxonomy to explore how AI techniques are used in current practices. We correlate theoretical and technological analyses, providing a comprehensive understanding of how AI contributes to art making and suggesting new research opportunities.",
-        authors: [
-            {name: "Yi He",link: "https://scholar.google.com/citations?user=NC_b_pUAAAAJ&hl=zh-CN" },
-            {name: "Filippo Fabrocini", link: "https://tjsic.tongji.edu.cn/tjsicen/info/1057/1253.htm"},
-            {name: "Long Ling", link: "https://lucy-ling.com"},
-            {name: "De'en Chen"},
-            {name: "Kostas Terzidis",link: "https://scholar.google.com/citations?user=xmltKRwAAAAJ&hl=en"},
-            {name: "Nan Cao", link: "https://www.nancao.org/", role: "advisor"},
-        ],
-        venues: [
-            {name: "Work In Progress", type: "wip"},
-        ],
-        links: {
-            // acm: "https://dl.acm.org/doi/abs/10.1145/3677102",
-            pdf: art,
-            // arxiv: "https://arxiv.org/abs/2508.12333",
-            // video: "https://dl.acm.org/doi/suppl/10.1145/3677102/suppl_file/v8chip337.mp4",
-            // msg: "🚧 Public demo coming soon...",
-        },
-        image: art_img,
-        tags: ["Human-AI Collaboration","Creativity Support", "Survey"]
-    },
-
-    {
-        id: "future",
-        title:
-            "Future Calling: Exploring and Prototyping Career Choices Through Generative AI-supported Evaluation and Visualization",
-        abstract: "Choosing future career paths involves an exhaustive search over complex variables like motivation, financial considerations, and the possibility of failure. Current career planning tools are not adaptable to individual priorities and fail to provide users with concrete visualization of a long-term future career. We created Future Calling, a GenAI(Generative AI)-based application which provides a customized chatbot on career choice issues, and applies individual data to envision different potential future careers. We compared the use of Future Calling against text-to-image GenAI tool alone for career choice exploration in a between-group study. We found that Future Calling allowed participants to gain greater confidence and reflection than control. Participants used the application by repeatedly iterating, questioning, and conversing to compare their career futures, exploring detailed aspects and preferences of different career paths. This work highlights the way GenAI can support human decision-making by fostering imagination and reflection about potential futures.",
-        authors: [
-            {name: "XiaoKe Zeng", link: "https://zx-ke.com/",role: "first"},
-            {name: "Xinyi Chen", link: "https://scholar.google.ch/citations?user=OP8pYSEAAAAJ&hl=en", role: "first"},
-            {name: "Ruoyu Wen", link: "https://playerinmetaverse.tech/", role: "second"},
-            {name: "Long Ling", link: "https://lucy-ling.com", role: "second"},
-            {name: "Xiaoyu Chang"},
-            {name: "Sijia Liu",link: "https://starliusijia.com/"},
-            {name: "Kexue Fu",link:"https://fukexuexue.github.io/"},
-            {name: "Richard William Allen"},
-            {name: "Ray LC", link: "https://raylc.org/", role: "advisor"},
-        ],
-        venues: [
-            {name: "Work In Progress", type: "wip"},
-        ],
-        links: {
-            // acm: "https://dl.acm.org/doi/abs/10.1145/3677102",
-            pdf: future,
-            // arxiv: "https://arxiv.org/abs/2508.12333",
-            // video: "https://dl.acm.org/doi/suppl/10.1145/3677102/suppl_file/v8chip337.mp4",
-            msg: "🚧 Public demo coming soon...",
-        },
-        image: future_img,
-        tags: ["Human-AI Collaboration", "Creativity Support", "System"]
-    },
-
-
 ];
 
+export const publications = [
+    publicationEntries[1],
+    publicationEntries[3],
+    publicationEntries[0],
+    publicationEntries[2],
+];
 
 export const tagColors = {
     conference: "conference",
     journal: "journal",
-    workshop: "workshop",
-    // submission: "submission",
-    wip:"wip",
-    project:"project",
-    exhibition: "exhibition",
+    project: "project",
 };
-
-// 给不同tag分配不同颜色
-export const tagStyleMap = {
-    "Selected": "#242424",
-    "Honorable Mention": "#C98A00",
-    "In Submission":"#cccccc",
-    "Human-AI Collaboration": "#ff7f96",
-    "Creativity Support": "#ffb07f",
-    "Affective Computing": "#ffcd49",
-    "Cultural & Philosophical": "#f3dc12",
-    "Machine Learning": "#b8cc7d",
-    "Cognitive Augmentation": "#7dcd6f",
-    "Computer Vision":"#6fcda6",
-    "Digital Fabrication": "#87dcdc",
-    "Embodied Interaction": "#7fcaff",
-    "Multimodal Interaction": "#7f9dff",
-    "System": "#9b7fff",
-    "Survey": "#c57fff",
-    "Understanding People": "#ff7fb9",
-};
-
-export const LINK_LABELS = [
-    ["pdf", "PDF"],
-    ["thesis", "Master Thesis"],
-    ["acm", "DOI"],
-    ["arxiv", "arXiv"],
-    ["slide", "Slide"],
-    ["github", "Github"],
-    ["web", "Website"],
-    ["poster", "Poster"],
-    ["code", "Code"],
-    ["demo", "Demo"],
-    ["short", "Quick View"],
-    ["page", "Page"],
-    ["video", "Presentation"],
-];
 
 export const AUTHOR_SYMBOLS = { first: "*", second: "**", advisor: "†" };
 
-export function getPaperLinks(paper) {
+const LINK_LABELS = [
+    ["arxiv", "arXiv"],
+    ["pdf", "PDF"],
+    ["doi", "DOI"],
+    ["openreview", "OpenReview"],
+    ["github", "GitHub"],
+    ["page", { zh: "论文页面", en: "Article" }],
+];
+
+export function getPaperLinks(paper, language = "zh") {
     return LINK_LABELS
         .filter(([key]) => paper.links[key])
-        .map(([key, label]) => ({ key, label, url: paper.links[key] }));
+        .map(([key, label]) => ({
+            key,
+            label: typeof label === "string" ? label : label[language],
+            url: paper.links[key],
+        }));
 }
-
-export function projectPath(id) {
-    return `/projects/${id}`;
-}
-
-export function getPublication(id) {
-    return publications.find((p) => p.id === id);
-}
-
