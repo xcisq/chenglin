@@ -38,6 +38,7 @@ npm run deploy
 - 研究与项目：`src/data/publications.js`
 - 实习经历：`src/components/Internship.jsx`
 - 教育背景：`src/components/Education.jsx`
+- 英语能力：`src/components/EnglishProficiency.jsx`
 - 荣誉奖项：`src/components/SelectedAwards.jsx`
 - 简历文件：`public/chenglin-xu-cv.pdf`
 

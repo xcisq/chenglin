@@ -5,10 +5,11 @@ import "../css/Header.css";
 
 const NAV = [
     { id: "about", label: { zh: "关于", en: "About" } },
+    { id: "education", label: { zh: "教育", en: "Education" } },
+    { id: "english-proficiency", label: { zh: "英语", en: "English" } },
     { id: "news", label: { zh: "动态", en: "News" } },
     { id: "publications", label: { zh: "研究项目", en: "Research" } },
     { id: "internship", label: { zh: "实习", en: "Experience" } },
-    { id: "education", label: { zh: "教育", en: "Education" } },
     { id: "awards", label: { zh: "奖项", en: "Awards" } },
     { id: "more", label: { zh: "更多", en: "More" } },
 ];
