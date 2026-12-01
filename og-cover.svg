@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f7f4fc"/>
+  <path d="M40 40 h1076 a44 44 0 0 1 44 44 v506 h-1120 z" fill="#ffffff" stroke="#dad1ee" stroke-width="2"/>
+  <rect x="40" y="40" width="350" height="550" fill="#f2edf9"/>
+  <line x1="390" y1="40" x2="390" y2="590" stroke="#dad1ee" stroke-width="2"/>
+  <g font-family="PingFang SC, Noto Sans CJK SC, -apple-system, sans-serif">
+    <text x="82" y="122" font-size="16" font-weight="650" fill="#5e508b" letter-spacing="2.2">✦ PERSONAL HOMEPAGE</text>
+    <text x="82" y="252" font-size="64" font-weight="800" fill="#2c2638">徐程林</text>
+    <text x="82" y="312" font-size="38" font-style="italic" font-family="Georgia, serif" fill="#5e508b">Chenglin Xu</text>
+    <text x="82" y="402" font-size="21" font-weight="700" fill="#3c325e">香港中文大学（深圳）</text>
+    <text x="82" y="436" font-size="18" fill="#6f6880">数据科学理学硕士 · CUHK(SZ)</text>
+    <text x="82" y="534" font-size="16" fill="#6f6880">xcisq.github.io/chenglin</text>
+
+    <line x1="444" y1="120" x2="484" y2="120" stroke="#8e85c2" stroke-width="3"/>
+    <text x="500" y="127" font-size="20" font-weight="700" fill="#5e508b">Agent Systems · AI Products · LLM Evaluation</text>
+    <text x="444" y="212" font-size="38" font-weight="750" fill="#2c2638">把模型能力变成真正好用的产品</text>
+    <text x="444" y="260" font-size="21" fill="#6f6880">Turning model capabilities into measurable, editable products.</text>
+
+    <rect x="444" y="318" width="210" height="118" rx="16" fill="#ece5f8" stroke="#c3b6e3" stroke-width="1.5"/>
+    <text x="470" y="370" font-size="30" font-weight="800" fill="#3c325e">ICML 2026</text>
+    <text x="470" y="406" font-size="16" fill="#5e508b">MGAL · 2nd Author</text>
+
+    <rect x="674" y="318" width="224" height="118" rx="16" fill="#f7f4fc" stroke="#dad1ee" stroke-width="1.5"/>
+    <text x="700" y="370" font-size="30" font-weight="800" fill="#3c325e">65% → 92%</text>
+    <text x="700" y="406" font-size="16" fill="#5e508b">ByteDance DMC · AILA</text>
+
+    <rect x="918" y="318" width="194" height="118" rx="16" fill="#f7f4fc" stroke="#dad1ee" stroke-width="1.5"/>
+    <text x="944" y="370" font-size="30" font-weight="800" fill="#3c325e">IELTS 6.5</text>
+    <text x="944" y="406" font-size="16" fill="#5e508b">Academic</text>
+
+    <line x1="444" y1="486" x2="1112" y2="486" stroke="#dad1ee" stroke-width="1.5" stroke-dasharray="6 6"/>
+    <text x="444" y="534" font-size="18" fill="#6f6880">Visual Informatics 2026 (PaperDraw)  ·  XAI Board  ·  Full-stack &amp; UI Craft</text>
+  </g>
+</svg>
