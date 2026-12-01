@@ -1,42 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
-  <title id="title">AILA automated prompt optimization loop</title>
-  <desc id="desc">An automated iteration loop of error analysis, strategy generation, parallel evaluation, and early-stopping selection, improving core task accuracy from 65 percent to 92 percent.</desc>
-  <rect width="1200" height="800" fill="#f8f6fc"/>
-  <g font-family="Arial, sans-serif">
-    <text x="72" y="86" font-size="24" font-weight="600" fill="#645790" letter-spacing="3">AILA · AGENTIC WORKFLOW</text>
-    <text x="72" y="150" font-size="44" font-weight="700" fill="#292631">Every iteration, backed by evaluation.</text>
-    <text x="72" y="198" font-size="25" fill="#746e81">Deterministic task engine × Agentic decisions</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-labelledby="aila-en-title aila-en-desc">
+  <title id="aila-en-title">AILA Automated Prompt Optimization Workflow</title>
+  <desc id="aila-en-desc">Automated iteration loop of error attribution, strategy generation, parallel evaluation, and early-stopping selection, improving core accuracy from 65% to 92%.</desc>
+  <rect width="1200" height="750" fill="#f7f4fc"/>
+  <g stroke="#e6dff4" stroke-width="1">
+    <line x1="68" y1="114" x2="1132" y2="114" stroke-dasharray="6 6"/>
+  </g>
+  <g font-family="Plus Jakarta Sans, -apple-system, Arial, sans-serif">
+    <text x="68" y="82" font-size="22" font-weight="600" fill="#5e508b" letter-spacing="2.5">AILA · AGENTIC WORKFLOW</text>
+    <rect x="910" y="52" width="222" height="40" rx="20" fill="#e7e0f6"/>
+    <text x="1021" y="78" text-anchor="middle" font-size="18" font-weight="700" fill="#3c325e">ByteDance DMC</text>
 
-    <g fill="#ffffff" stroke="#ddd6ef" stroke-width="2">
-      <rect x="72" y="278" width="222" height="132" rx="18"/>
-      <rect x="354" y="278" width="222" height="132" rx="18"/>
-      <rect x="636" y="278" width="222" height="132" rx="18"/>
-      <rect x="918" y="278" width="210" height="132" rx="18"/>
-    </g>
-    <g fill="#938bc6">
-      <circle cx="108" cy="314" r="14"/>
-      <circle cx="390" cy="314" r="14"/>
-      <circle cx="672" cy="314" r="14"/>
-      <circle cx="954" cy="314" r="14"/>
-    </g>
-    <g font-size="24" font-weight="650" fill="#332e3d">
-      <text x="94" y="366">Error Analysis</text>
-      <text x="382" y="366">Strategy Gen.</text>
-      <text x="664" y="366">Parallel Eval.</text>
-      <text x="950" y="366">Early-stop</text>
-    </g>
-    <g fill="none" stroke="#938bc6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M304 344h32m-9-9 9 9-9 9"/>
-      <path d="M586 344h32m-9-9 9 9-9 9"/>
-      <path d="M868 344h32m-9-9 9 9-9 9"/>
-      <path d="M1022 432v70c0 26-21 47-47 47H183c-26 0-47-21-47-47v-48"/>
-      <path d="m127 463 9-9 9 9"/>
-    </g>
-    <text x="330" y="530" font-size="22" fill="#74658f">Best version and history feed the next iteration</text>
+    <text x="68" y="172" font-size="42" font-weight="700" fill="#2c2638">Every iteration, backed by evaluation.</text>
+    <text x="68" y="214" font-size="22" fill="#6f6880">Deterministic task engine × Agentic decisions × Versioned rollback</text>
 
-    <rect x="72" y="618" width="1056" height="112" rx="20" fill="#ece8f6"/>
-    <text x="110" y="665" font-size="22" fill="#6d6487">Douyin E-commerce · Business acceptance</text>
-    <text x="110" y="706" font-size="28" font-weight="650" fill="#332e3d">Core task accuracy</text>
-    <text x="762" y="696" font-size="56" font-weight="750" fill="#645790">65% → 92%</text>
+    <g fill="#ffffff" stroke="#dad1ee" stroke-width="2">
+      <rect x="68" y="268" width="224" height="132" rx="16"/>
+      <rect x="348" y="268" width="224" height="132" rx="16"/>
+      <rect x="628" y="268" width="224" height="132" rx="16"/>
+      <rect x="908" y="268" width="224" height="132" rx="16"/>
+    </g>
+    <g font-size="18" font-weight="700" fill="#8e85c2">
+      <text x="96" y="308">01</text>
+      <text x="376" y="308">02</text>
+      <text x="656" y="308">03</text>
+      <text x="936" y="308">04</text>
+    </g>
+    <g font-size="23" font-weight="700" fill="#2c2638">
+      <text x="96" y="356">Error Analysis</text>
+      <text x="376" y="356">Strategy Gen.</text>
+      <text x="656" y="356">Parallel Eval.</text>
+      <text x="936" y="356">Early-Stop</text>
+    </g>
+    <g fill="none" stroke="#8e85c2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M302 334h34m-9-9 9 9-9 9"/>
+      <path d="M582 334h34m-9-9 9 9-9 9"/>
+      <path d="M862 334h34m-9-9 9 9-9 9"/>
+      <path d="M1020 416v58c0 24-20 44-44 44H200c-24 0-44-20-44-44v-44"/>
+      <path d="m147 440 9-9 9 9"/>
+    </g>
+    <text x="588" y="504" text-anchor="middle" font-size="21" fill="#6b6182">Best candidate &amp; evaluation history feed the next cycle</text>
+
+    <rect x="68" y="574" width="1064" height="114" rx="18" fill="#ece5f8" stroke="#d3c8eb" stroke-width="1.5"/>
+    <text x="106" y="618" font-size="21" fill="#6b6182">Douyin E-commerce · Acceptance tested</text>
+    <text x="106" y="658" font-size="25" font-weight="700" fill="#2c2638">Core accuracy · Cycle cut to hours</text>
+    <text x="1094" y="650" text-anchor="end" font-size="54" font-weight="750" fill="#4c3f76">65% → 92%</text>
   </g>
 </svg>

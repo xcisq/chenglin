@@ -1,10 +1,8 @@
 import Hero from "../components/Hero";
-import About from "../components/About";
 import Education from "../components/Education";
-import EnglishProficiency from "../components/EnglishProficiency";
-import News from "../components/News";
-import Publications from "../components/Publications";
+import About from "../components/About";
 import Internship from "../components/Internship";
+import Publications from "../components/Publications";
 import SelectedAwards from "../components/SelectedAwards";
 import More from "../components/More";
 import Footer from "../components/Footer";
@@ -17,12 +15,10 @@ export default function Home() {
             </aside>
             <main className="right-content">
                 <div className="content-inner">
-                    <About />
                     <Education />
-                    <EnglishProficiency />
-                    <News />
-                    <Publications />
+                    <About />
                     <Internship />
+                    <Publications />
                     <SelectedAwards />
                     <More />
                 </div>

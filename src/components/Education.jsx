@@ -41,7 +41,7 @@ const education = {
             id: "upc",
             university: "China University of Petroleum (East China)",
             college: "College of Computer Science and Technology",
-            degree: "Undergraduate in Intelligent Science and Technology",
+            degree: "B.Eng. in Intelligent Science and Technology",
             period: "Sep 2022 to Jun 2026",
             location: "Qingdao, China",
             logo: upcLogo,
@@ -50,8 +50,22 @@ const education = {
     ],
 };
 
+const englishCopy = {
+    zh: {
+        label: "英语能力",
+        ieltsTag: "Academic",
+        cetTag: "大学英语六级",
+    },
+    en: {
+        label: "English proficiency",
+        ieltsTag: "Academic",
+        cetTag: "College English Test Band 6",
+    },
+};
+
 export default function Education() {
     const { language } = useLanguage();
+    const eng = englishCopy[language];
 
     return (
         <section className="section" id="education">
@@ -62,7 +76,15 @@ export default function Education() {
                 {education[language].map((edu) => (
                     <article key={edu.university} className={`education-item education-${edu.id}`}>
                         <div className="education-brand">
-                            <img src={edu.logo} alt={edu.alt} className="education-logo" width={edu.id === "cuhk-shenzhen" ? 697 : 200} height={edu.id === "cuhk-shenzhen" ? 100 : 200} loading="lazy" decoding="async" />
+                            <img
+                                src={edu.logo}
+                                alt={edu.alt}
+                                className="education-logo"
+                                width={edu.id === "cuhk-shenzhen" ? 697 : 200}
+                                height={edu.id === "cuhk-shenzhen" ? 100 : 200}
+                                loading="eager"
+                                decoding="async"
+                            />
                             <div className="education-header">
                                 <div>
                                     <h3 className="education-university">{edu.university}</h3>
@@ -76,6 +98,29 @@ export default function Education() {
                         </div>
                     </article>
                 ))}
+            </div>
+
+            <div className="english-strip" id="english-proficiency" aria-label={eng.label}>
+                <div className="english-card english-card-primary">
+                    <div className="english-card-meta">
+                        <span className="english-eyebrow">{eng.label}</span>
+                        <div className="english-name-row">
+                            <span className="english-name">IELTS</span>
+                            <span className="english-pill">{eng.ieltsTag}</span>
+                        </div>
+                    </div>
+                    <div className="english-score-display" aria-label="IELTS 6.5">
+                        <strong>6.5</strong>
+                        <span>/ 9.0</span>
+                    </div>
+                </div>
+                <div className="english-card english-card-secondary">
+                    <div className="english-card-meta">
+                        <span className="english-eyebrow">CET-6</span>
+                        <span className="english-subnote">{eng.cetTag}</span>
+                    </div>
+                    <strong className="english-secondary-score">536</strong>
+                </div>
             </div>
         </section>
     );

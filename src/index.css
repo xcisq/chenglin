@@ -1,16 +1,21 @@
 :root {
   color-scheme: light;
   --canvas: oklch(0.995 0.004 285);
-  --surface: oklch(0.955 0.028 285);
-  --surface-strong: oklch(0.915 0.05 285);
-  --text: oklch(0.29 0.02 285);
-  --muted: oklch(0.49 0.028 285);
-  --faint: oklch(0.55 0.025 285);
-  --accent: #938bc6;
-  --accent-dark: #645790;
-  --divider: oklch(0.84 0.035 285);
+  --surface: oklch(0.962 0.024 285);
+  --surface-strong: oklch(0.922 0.044 285);
+  --surface-card: oklch(0.985 0.011 285);
+  --text: oklch(0.27 0.02 285);
+  --muted: oklch(0.48 0.026 285);
+  --faint: oklch(0.56 0.024 285);
+  --accent: #8e85c2;
+  --accent-dark: #5e508b;
+  --accent-ink: #3c325e;
+  --divider: oklch(0.86 0.032 285);
+  --divider-soft: oklch(0.91 0.022 285);
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-body: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
-  --font-ui: -apple-system, "SF Pro Text", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --font-ui: "Plus Jakarta Sans", -apple-system, "SF Pro Text", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   font-family: var(--font-body);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -18,7 +23,7 @@
   -moz-osx-font-smoothing: grayscale;
   color: var(--text);
   background: var(--canvas);
-  line-height: 1.6;
+  line-height: 1.65;
   font-weight: 400;
 }
 

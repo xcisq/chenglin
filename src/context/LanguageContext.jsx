@@ -5,6 +5,14 @@ const STORAGE_KEY = "chenglin-language";
 
 function getInitialLanguage() {
     try {
+        const params = new URLSearchParams(window.location.search);
+        const queryLang = params.get("lang");
+        if (queryLang === "en" || queryLang === "zh") return queryLang;
+    } catch {
+        // Ignore URL parsing issues
+    }
+
+    try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved === "zh" || saved === "en") return saved;
     } catch {
@@ -17,18 +25,29 @@ export function LanguageProvider({ children }) {
     const [language, setLanguage] = useState(getInitialLanguage);
 
     useEffect(() => {
-        document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
-        document.title = language === "zh"
+        const isChinese = language === "zh";
+        const title = isChinese
             ? "徐程林 Chenglin Xu | 个人主页"
             : "Chenglin Xu | Personal Homepage";
-        document.querySelector('meta[name="description"]')?.setAttribute(
-            "content",
-            language === "zh"
-                ? "徐程林（Chenglin Xu）的个人主页：Agent 系统、AI 产品、大模型评测、前后端开发与研究项目。"
-                : "Personal homepage of Chenglin Xu: Agent systems, AI products, LLM evaluation, full-stack development, and research projects.",
-        );
+        const description = isChinese
+            ? "徐程林（Chenglin Xu）的个人主页：香港中文大学（深圳）数据科学硕士，聚焦 Agent 系统、AI 产品、大模型评测、全栈开发与交互设计。"
+            : "Personal homepage of Chenglin Xu, M.Sc. in Data Science at CUHK(SZ): Agent systems, AI products, LLM evaluation, full-stack development, and UI craft.";
+
+        document.documentElement.lang = isChinese ? "zh-CN" : "en";
+        document.title = title;
+        document.querySelector('meta[name="description"]')?.setAttribute("content", description);
+        document.querySelector('meta[property="og:title"]')?.setAttribute("content", title);
+        document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);
+
         try {
             localStorage.setItem(STORAGE_KEY, language);
+            const url = new URL(window.location.href);
+            if (isChinese) {
+                url.searchParams.delete("lang");
+            } else {
+                url.searchParams.set("lang", "en");
+            }
+            window.history.replaceState({}, "", `${url.pathname}${url.search}${url.hash}`);
         } catch {
             return;
         }

@@ -12,6 +12,11 @@ const copy = {
         location: "中国",
         alt: "字节跳动",
         keywords: "实习关键词",
+        metrics: [
+            { value: "65% → 92%", label: "AILA 核心任务准确率" },
+            { value: "5×", label: "处理效率提升" },
+            { value: "98.48%", label: "7.4万+ 样本聚类准确率" },
+        ],
     },
     en: {
         section: "Experience",
@@ -22,6 +27,11 @@ const copy = {
         location: "China",
         alt: "ByteDance",
         keywords: "Internship keywords",
+        metrics: [
+            { value: "65% → 92%", label: "AILA core accuracy" },
+            { value: "5×", label: "Processing throughput" },
+            { value: "98.48%", label: "Clustering accuracy (74k+)" },
+        ],
     },
 };
 
@@ -55,16 +65,26 @@ export default function Internship() {
                                     <span className="exp-location">{text.location}</span>
                                 </div>
                             </div>
+
+                            <div className="exp-metrics">
+                                {text.metrics.map((metric) => (
+                                    <div key={metric.label} className="exp-metric-item">
+                                        <strong>{metric.value}</strong>
+                                        <span>{metric.label}</span>
+                                    </div>
+                                ))}
+                            </div>
+
                             <ul className="exp-details">
                                 {isChinese ? (
                                     <>
-                                        <li><span className="detail-label">AILA 自动化提示词优化：</span>参与需求分析、指标定义、方案设计和 MVP 实现。我们把错误分析、候选版本评测、早停选优和版本记录连成自动迭代流程，核心任务准确率从 <strong>65% 提升到 92%</strong>，单轮迭代从 1-2 天缩短到小时级。</li>
-                                        <li><span className="detail-label">电商搜索问题聚类：</span>设计了从 LLM 三级问题描述、语义编码、UMAP 到 HDBSCAN 的处理流程，在两批共 <strong>7.4 万+</strong>样本上完成验证。结合簇级规则和 AILA 调优后，非噪声数据准确率达到 <strong>98.48%</strong>。</li>
+                                        <li><span className="detail-label">AILA 自动化提示词优化：</span>主导需求分析、指标定义、方案设计与 MVP 落地，串联错误归因、候选版本并行评测、早停选优与版本回滚。在抖音电商帧意图检测场景通过业务验收，核心准确率由 <strong>65% 提升至 92%</strong>，单轮迭代由 1-2 天缩短至小时级。</li>
+                                        <li><span className="detail-label">电商搜索问题聚类：</span>构建“LLM 三级问题描述 → 语义编码 → UMAP → HDBSCAN”链路并设计历史簇对齐与噪声再聚类，在两批共 <strong>7.4 万+</strong> 样本上验证，结合簇级规则与 AILA 调优后非噪声准确率达 <strong>98.48%</strong>。</li>
                                     </>
                                 ) : (
                                     <>
-                                        <li><span className="detail-label">AILA automated prompt optimization: </span>Contributed to requirements analysis, metric definition, solution design, and MVP implementation. We connected error analysis, parallel candidate evaluation, early-stopping selection, and version history in an automated iteration process. Core task accuracy improved from <strong>65% to 92%</strong>, while a single iteration dropped from 1-2 days to hours.</li>
-                                        <li><span className="detail-label">E-commerce search issue clustering: </span>Designed a pipeline covering LLM-generated three-level issue descriptions, semantic embeddings, UMAP, and HDBSCAN, and validated it on two batches totaling <strong>74,000+ samples</strong>. Combining cluster-level rules with AILA optimization achieved <strong>98.48%</strong> accuracy on non-noise data.</li>
+                                        <li><span className="detail-label">AILA automated prompt optimization: </span>Led requirements analysis, metric definition, architecture design, and MVP delivery for a closed-loop workflow (error attribution, parallel evaluation, early stopping, and rollback). Passed Douyin E-commerce acceptance testing, lifting accuracy from <strong>65% to 92%</strong> and cutting iteration cycles from 1-2 days to hours.</li>
+                                        <li><span className="detail-label">E-commerce search issue clustering: </span>Built an end-to-end pipeline (LLM three-level abstraction, embeddings, UMAP, HDBSCAN) with cluster alignment across <strong>74,000+ samples</strong>, achieving <strong>98.48%</strong> non-noise accuracy alongside cluster-level rules and AILA tuning.</li>
                                     </>
                                 )}
                             </ul>

@@ -1,26 +1,60 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Languages, Menu, X } from "lucide-react";
 import { useLanguage } from "../context/useLanguage";
 import "../css/Header.css";
 
 const NAV = [
-    { id: "about", label: { zh: "关于", en: "About" } },
     { id: "education", label: { zh: "教育", en: "Education" } },
-    { id: "english-proficiency", label: { zh: "英语", en: "English" } },
-    { id: "news", label: { zh: "动态", en: "News" } },
-    { id: "publications", label: { zh: "研究项目", en: "Research" } },
-    { id: "internship", label: { zh: "实习", en: "Experience" } },
-    { id: "awards", label: { zh: "奖项", en: "Awards" } },
-    { id: "more", label: { zh: "更多", en: "More" } },
+    { id: "about", label: { zh: "关于", en: "About" } },
+    { id: "internship", label: { zh: "经历", en: "Experience" } },
+    { id: "publications", label: { zh: "作品", en: "Work" } },
+    { id: "awards", label: { zh: "荣誉", en: "Honors" } },
 ];
 
 export default function Header() {
     const [menuOpen, setMenuOpen] = useState(false);
+    const [activeSection, setActiveSection] = useState("education");
     const { language, toggleLanguage } = useLanguage();
     const closeMenu = () => setMenuOpen(false);
     const labels = language === "zh"
         ? { home: "返回页面顶部", open: "打开导航菜单", close: "关闭导航菜单", nav: "页面导航", language: "Switch to English" }
         : { home: "Back to top", open: "Open navigation menu", close: "Close navigation menu", nav: "Page navigation", language: "切换到中文" };
+
+    useEffect(() => {
+        const sectionIds = NAV.map((item) => item.id);
+        const sections = sectionIds
+            .map((id) => document.getElementById(id))
+            .filter(Boolean);
+
+        if (sections.length === 0) return undefined;
+
+        const updateActive = () => {
+            const offset = 128;
+            const scrollPosition = window.scrollY + offset;
+
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+                setActiveSection(sectionIds[sectionIds.length - 1]);
+                return;
+            }
+
+            let current = sectionIds[0];
+            for (const section of sections) {
+                if (section.offsetTop <= scrollPosition) {
+                    current = section.id;
+                }
+            }
+            setActiveSection(current);
+        };
+
+        updateActive();
+        window.addEventListener("scroll", updateActive, { passive: true });
+        window.addEventListener("resize", updateActive, { passive: true });
+
+        return () => {
+            window.removeEventListener("scroll", updateActive);
+            window.removeEventListener("resize", updateActive);
+        };
+    }, []);
 
     return (
         <header className={`header-wrapper ${menuOpen ? "menu-open" : ""}`}>
@@ -32,14 +66,27 @@ export default function Header() {
                 </a>
                 <div className="header-actions">
                     <nav id="site-navigation" className={`header-nav ${menuOpen ? "show" : ""}`} aria-label={labels.nav}>
-                        {NAV.map((item) => (
-                            <a key={item.id} className="nav-item" href={`#${item.id}`} onClick={closeMenu} lang={language}>
-                                {item.label[language]}
-                            </a>
-                        ))}
+                        {NAV.map((item) => {
+                            const isActive = activeSection === item.id;
+                            return (
+                                <a
+                                    key={item.id}
+                                    className={`nav-item ${isActive ? "active" : ""}`}
+                                    href={`#${item.id}`}
+                                    aria-current={isActive ? "location" : undefined}
+                                    onClick={() => {
+                                        setActiveSection(item.id);
+                                        closeMenu();
+                                    }}
+                                    lang={language}
+                                >
+                                    {item.label[language]}
+                                </a>
+                            );
+                        })}
                     </nav>
                     <button className="language-toggle" type="button" onClick={toggleLanguage} aria-label={labels.language} title={labels.language}>
-                        <Languages size={16} strokeWidth={1.7} aria-hidden="true" />
+                        <Languages size={15} strokeWidth={1.75} aria-hidden="true" />
                         <span>{language === "zh" ? "EN" : "中"}</span>
                     </button>
                     <button
@@ -50,7 +97,7 @@ export default function Header() {
                         aria-expanded={menuOpen}
                         aria-controls="site-navigation"
                     >
-                        {menuOpen ? <X size={22} /> : <Menu size={22} />}
+                        {menuOpen ? <X size={21} /> : <Menu size={21} />}
                     </button>
                 </div>
             </div>
