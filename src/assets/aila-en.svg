@@ -1,48 +1,60 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-labelledby="aila-en-title aila-en-desc">
   <title id="aila-en-title">AILA Automated Prompt Optimization Workflow</title>
   <desc id="aila-en-desc">Automated iteration loop of error attribution, strategy generation, parallel evaluation, and early-stopping selection, improving core accuracy from 65% to 92%.</desc>
-  <rect width="1200" height="750" fill="#f7f4fc"/>
-  <g stroke="#e6dff4" stroke-width="1">
+  <defs>
+    <linearGradient id="aila-bg-en" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2f9ff"/>
+      <stop offset="55%" stop-color="#f3f6fe"/>
+      <stop offset="100%" stop-color="#f8f2fa"/>
+    </linearGradient>
+    <linearGradient id="aila-bar-en" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d6eefc"/>
+      <stop offset="45%" stop-color="#dce7fd"/>
+      <stop offset="100%" stop-color="#eedaf4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#aila-bg-en)"/>
+  <g stroke="#d2e2f6" stroke-width="1">
     <line x1="68" y1="114" x2="1132" y2="114" stroke-dasharray="6 6"/>
   </g>
   <g font-family="Plus Jakarta Sans, -apple-system, Arial, sans-serif">
-    <text x="68" y="82" font-size="22" font-weight="600" fill="#5e508b" letter-spacing="2.5">AILA · AGENTIC WORKFLOW</text>
-    <rect x="910" y="52" width="222" height="40" rx="20" fill="#e7e0f6"/>
-    <text x="1021" y="78" text-anchor="middle" font-size="18" font-weight="700" fill="#3c325e">ByteDance DMC</text>
+    <text x="68" y="82" font-size="22" font-weight="600" fill="#2c4c86" letter-spacing="2.5">AILA · AGENTIC WORKFLOW</text>
+    <rect x="910" y="52" width="222" height="40" rx="20" fill="#dff0fd"/>
+    <text x="1021" y="78" text-anchor="middle" font-size="18" font-weight="700" fill="#17284d">ByteDance DMC</text>
 
-    <text x="68" y="172" font-size="42" font-weight="700" fill="#2c2638">Every iteration, backed by evaluation.</text>
-    <text x="68" y="214" font-size="22" fill="#6f6880">Deterministic task engine × Agentic decisions × Versioned rollback</text>
+    <text x="68" y="172" font-size="42" font-weight="700" fill="#17203a">Every iteration, backed by evaluation.</text>
+    <text x="68" y="214" font-size="22" fill="#4b5a78">Deterministic task engine × Agentic decisions × Versioned rollback</text>
 
-    <g fill="#ffffff" stroke="#dad1ee" stroke-width="2">
+    <g fill="#ffffff" stroke="#cadbf2" stroke-width="2">
       <rect x="68" y="268" width="224" height="132" rx="16"/>
       <rect x="348" y="268" width="224" height="132" rx="16"/>
       <rect x="628" y="268" width="224" height="132" rx="16"/>
       <rect x="908" y="268" width="224" height="132" rx="16"/>
     </g>
-    <g font-size="18" font-weight="700" fill="#8e85c2">
+    <g font-size="18" font-weight="700" fill="#6894dc">
       <text x="96" y="308">01</text>
       <text x="376" y="308">02</text>
       <text x="656" y="308">03</text>
       <text x="936" y="308">04</text>
     </g>
-    <g font-size="23" font-weight="700" fill="#2c2638">
+    <g font-size="23" font-weight="700" fill="#17203a">
       <text x="96" y="356">Error Analysis</text>
       <text x="376" y="356">Strategy Gen.</text>
       <text x="656" y="356">Parallel Eval.</text>
       <text x="936" y="356">Early-Stop</text>
     </g>
-    <g fill="none" stroke="#8e85c2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none" stroke="#6894dc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
       <path d="M302 334h34m-9-9 9 9-9 9"/>
       <path d="M582 334h34m-9-9 9 9-9 9"/>
       <path d="M862 334h34m-9-9 9 9-9 9"/>
       <path d="M1020 416v58c0 24-20 44-44 44H200c-24 0-44-20-44-44v-44"/>
       <path d="m147 440 9-9 9 9"/>
     </g>
-    <text x="588" y="504" text-anchor="middle" font-size="21" fill="#6b6182">Best candidate &amp; evaluation history feed the next cycle</text>
+    <text x="588" y="504" text-anchor="middle" font-size="21" fill="#4b5a78">Best candidate &amp; evaluation history feed the next cycle</text>
 
-    <rect x="68" y="574" width="1064" height="114" rx="18" fill="#ece5f8" stroke="#d3c8eb" stroke-width="1.5"/>
-    <text x="106" y="618" font-size="21" fill="#6b6182">Douyin E-commerce · Acceptance tested</text>
-    <text x="106" y="658" font-size="25" font-weight="700" fill="#2c2638">Core accuracy · Cycle cut to hours</text>
-    <text x="1094" y="650" text-anchor="end" font-size="54" font-weight="750" fill="#4c3f76">65% → 92%</text>
+    <rect x="68" y="574" width="1064" height="114" rx="18" fill="url(#aila-bar-en)" stroke="#b7cafa" stroke-width="1.5"/>
+    <text x="106" y="618" font-size="21" fill="#4b5a78">Douyin E-commerce · Acceptance tested</text>
+    <text x="106" y="658" font-size="25" font-weight="700" fill="#17203a">Core accuracy · Cycle cut to hours</text>
+    <text x="1094" y="650" text-anchor="end" font-size="54" font-weight="750" fill="#17284d">65% → 92%</text>
   </g>
 </svg>

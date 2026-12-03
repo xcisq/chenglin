@@ -69,10 +69,10 @@
   max-width: 39rem;
   margin-top: 1.15rem;
   padding: 0.92rem 2.6rem 0.92rem 1rem;
-  border: 1px solid var(--divider-soft);
+  border: 1px solid var(--divider);
   border-radius: 2px 18px 2px 2px;
   color: var(--accent-ink);
-  background: var(--surface);
+  background: var(--cloud-line-horizontal);
   font-size: 0.86rem;
 }
 
@@ -189,8 +189,8 @@
 }
 
 .english-card-primary {
-  border: 1px solid var(--accent);
-  background: var(--surface-strong);
+  border: 1px solid #9ec2f2;
+  background: var(--cloud-line-horizontal);
 }
 
 .english-card-secondary {

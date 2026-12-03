@@ -29,7 +29,7 @@
 
 .publication-frame-free-ai-draw {
   padding: 0.45rem;
-  background: oklch(0.978 0.008 285);
+  background: #f4f8fe;
 }
 
 .publication-image {
@@ -61,7 +61,7 @@
   padding: 0.22rem 0.55rem;
   border-radius: 999px;
   color: var(--canvas);
-  background: oklch(0.28 0.05 285 / 0.86);
+  background: rgba(23, 40, 77, 0.86);
   font-family: var(--font-ui);
   font-size: 0.64rem;
   font-weight: 600;
@@ -214,7 +214,7 @@
 @media (hover: hover) {
   .publication-image-trigger:hover {
     border-color: var(--accent);
-    box-shadow: 0 8px 22px oklch(0.28 0.04 285 / 0.08);
+    box-shadow: 0 8px 22px rgba(23, 32, 58, 0.08);
   }
 
   .publication-image-trigger:hover .publication-image {

@@ -1,17 +1,37 @@
 :root {
   color-scheme: light;
-  --canvas: oklch(0.995 0.004 285);
-  --surface: oklch(0.962 0.024 285);
-  --surface-strong: oklch(0.922 0.044 285);
-  --surface-card: oklch(0.985 0.011 285);
-  --text: oklch(0.27 0.02 285);
-  --muted: oklch(0.48 0.026 285);
-  --faint: oklch(0.56 0.024 285);
-  --accent: #8e85c2;
-  --accent-dark: #5e508b;
-  --accent-ink: #3c325e;
-  --divider: oklch(0.86 0.032 285);
-  --divider-soft: oklch(0.91 0.022 285);
+  --sky-0: #b7e3fb;
+  --sky-33: #abe0fd;
+  --sky-67: #b7cafa;
+  --sky-100: #e4c3ea;
+  --cloud-line: linear-gradient(180deg, #b7e3fb 0%, #abe0fd 33%, #b7cafa 67%, #e4c3ea 100%);
+  --cloud-line-soft: linear-gradient(
+    180deg,
+    rgba(183, 227, 251, 0.34) 0%,
+    rgba(171, 224, 253, 0.28) 33%,
+    rgba(183, 202, 250, 0.3) 67%,
+    rgba(228, 195, 234, 0.38) 100%
+  );
+  --cloud-line-horizontal: linear-gradient(
+    115deg,
+    rgba(183, 227, 251, 0.4) 0%,
+    rgba(171, 224, 253, 0.3) 36%,
+    rgba(183, 202, 250, 0.34) 68%,
+    rgba(228, 195, 234, 0.42) 100%
+  );
+  --cloud-line-bar: linear-gradient(90deg, #b7e3fb 0%, #abe0fd 33%, #b7cafa 67%, #e4c3ea 100%);
+  --canvas: #fcfdff;
+  --surface: #eff6fe;
+  --surface-strong: #e2eefc;
+  --surface-card: #f7faff;
+  --text: #17203a;
+  --muted: #4b5a78;
+  --faint: #677694;
+  --accent: #6894dc;
+  --accent-dark: #2c4c86;
+  --accent-ink: #17284d;
+  --divider: #cadbf2;
+  --divider-soft: #dde9f8;
   --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
   --font-body: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
   --font-ui: "Plus Jakarta Sans", -apple-system, "SF Pro Text", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;

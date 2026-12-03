@@ -25,9 +25,9 @@
   height: clamp(230px, 35vh, 336px);
   border-radius: 2px 30px 2px 2px;
   background: var(--surface-strong);
-  outline: 1px solid oklch(0.29 0.02 285 / 0.12);
+  outline: 1px solid rgba(23, 32, 58, 0.11);
   outline-offset: -1px;
-  box-shadow: 11px 11px 0 var(--surface-strong);
+  box-shadow: 11px 11px 0 rgba(183, 202, 250, 0.72);
   overflow: hidden;
 }
 
@@ -172,10 +172,10 @@
   gap: 0.34rem;
   min-height: 30px;
   padding: 0 0.6rem;
-  border: 1px solid var(--divider-soft);
+  border: 1px solid rgba(202, 219, 242, 0.9);
   border-radius: 999px;
   color: var(--muted);
-  background: oklch(0.99 0.008 285 / 0.75);
+  background: rgba(252, 253, 255, 0.82);
   font-family: var(--font-ui);
   font-size: 0.71rem;
   font-weight: 550;
@@ -192,7 +192,7 @@
   border-radius: 8px;
   color: var(--canvas);
   background: var(--accent-ink);
-  box-shadow: 0 10px 26px oklch(0.24 0.04 285 / 0.18);
+  box-shadow: 0 10px 26px rgba(23, 32, 58, 0.18);
   font-family: var(--font-ui);
   font-size: 0.76rem;
   font-weight: 550;

@@ -4,7 +4,7 @@
   z-index: 1300;
   display: flex;
   justify-content: flex-end;
-  background: oklch(0.22 0.03 285 / 0.34);
+  background: rgba(23, 32, 58, 0.32);
   animation: drawer-fade 180ms ease both;
 }
 
@@ -15,7 +15,7 @@
   height: 100%;
   background: var(--canvas);
   border-left: 1px solid var(--divider);
-  box-shadow: -16px 0 42px oklch(0.22 0.03 285 / 0.14);
+  box-shadow: -16px 0 42px rgba(23, 32, 58, 0.14);
   animation: drawer-slide-in 240ms var(--ease-editorial) both;
 }
 
@@ -106,7 +106,7 @@
 
 .drawer-cover-free-ai-draw {
   padding: 0.55rem;
-  background: oklch(0.975 0.01 285);
+  background: #f4f8fe;
 }
 
 .drawer-cover-image {

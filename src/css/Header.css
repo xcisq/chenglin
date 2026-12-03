@@ -7,6 +7,15 @@
   border-bottom: 1px solid var(--divider);
 }
 
+.header-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--cloud-line-bar);
+  pointer-events: none;
+}
+
 .header-container {
   display: flex;
   align-items: center;
@@ -192,7 +201,7 @@
     padding: 0.6rem 1.25rem 0.9rem;
     background: var(--canvas);
     border-bottom: 1px solid var(--divider);
-    box-shadow: 0 12px 24px oklch(0.27 0.015 20 / 0.08);
+    box-shadow: 0 12px 24px rgba(23, 32, 58, 0.08);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
