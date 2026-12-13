@@ -3,7 +3,7 @@ import "../css/Pointer.css";
 
 const controls = "a[href], button:enabled, summary, [role=button]";
 const textAreas = "p, blockquote, textarea, input, [contenteditable=true], .publication-authors";
-const reflective = ".nav-strip, .preferences button, .go-top, .work-filters, .site-footer a, #news-list li, .organization, .publication-card";
+const reflective = ".nav-strip, .preferences button, .go-top, .work-filters, .site-footer, .site-footer a, #news-list li, .organization, .publication-card";
 
 export default function PointerEffects() {
     useEffect(() => {

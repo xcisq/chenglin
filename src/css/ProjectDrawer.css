@@ -12,7 +12,7 @@
   height: 100%;
   background: var(--canvas);
   border-left: 1px solid var(--divider);
-  box-shadow: -16px 0 42px rgba(23, 32, 58, 0.14);
+  box-shadow: -16px 0 42px #291b5024;
   animation: drawer-slide-in 240ms var(--ease-editorial) both;
 }
 

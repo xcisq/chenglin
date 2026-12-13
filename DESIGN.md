@@ -1,10 +1,10 @@
 # 徐程林的个人主页
 
 ## 视觉主题
-以研究者的个人介绍开篇，照片和小幅游动的字符锦鲤给暖白的学术页面增添生活气息。参考 [王荣胜的主页](https://w-r-s.github.io/) 的悬浮导航、快速介绍、研究列表和风景页尾，以及 [旧版模板](https://github.com/w-r-s/academic-homepage-template) 的琥珀色和右侧照片。
+以研究者的个人介绍开篇，照片和小幅游动的字符锦鲤给淡藤紫色的学术页面增添生活气息。参考 [王荣胜的主页](https://w-r-s.github.io/) 的悬浮导航、快速介绍、研究列表和风景页尾，以及 [旧版模板](https://github.com/w-r-s/academic-homepage-template) 的右侧照片布局。
 
 ## 色彩
-日间用暖白画布、炭黑文字、棕色链接与琥珀色标记。夜间换成暖黑画布、米白正文和金色链接。颜色由 src/index.css 定义。
+整体色调采用柔和的莫奈紫，页尾用淡紫色的细线和光点勾勒起伏的山峦。日间以淡藤紫为底，搭配深靛色正文和紫罗兰色链接。夜间使用深靛紫背景、浅紫白正文和丁香紫链接。主题色由 src/index.css 定义。
 
 ## 字体
 英文选用参考站的 Outfit，中文用苹方与系统无衬线字体。姓名 48px，章名 26px，正文字号 15 至 17px，中文行高 1.8。日期使用等宽数字。
@@ -31,6 +31,8 @@
 
 MGAL 采用本地论文第 5 页图 2，PaperDraw 采用本地论文第 12 页图 9，均按图形区域从原始 PDF 渲染。生活照沿用原站的 profile-lifestyle.webp。
 
-页尾和分享图采用内置 ImageGen 生成的深圳湾示意插画，以 WebP 格式保存在 [public/shenzhen-bay.webp](public/shenzhen-bay.webp)。这是美术创作，建筑位置仅作构图参考。生成提示词如下。
+页尾、「认识我」和分享图使用内置 ImageGen 生成的点阵山峦，以 WebP 格式保存在 [public/violet-waves.webp](public/violet-waves.webp)。两侧的光线和粒子向中间逐渐淡去，中央保留深紫色空间以衬托联系信息。
 
-> Original panoramic web footer artwork, 3:1 very wide landscape format. A quiet, cinematic editorial illustration of Shenzhen Bay in China at dusk seen from a high wooded park, looking across layered forested headlands and the bay towards a distant skyline including the slender tapered Ping An Finance Centre on the right third and one or two recognizable Shenzhen silhouettes. A glowing, perfectly round pale amber sun in the left third just above hazy hills, golden reflections on the water, tiny silhouettes of a few birds in the sky, calm layered atmospheric perspective. Restrained Japanese screen print meets contemporary Chinese ink landscape with fine paper grain and carefully observed architectural details, limited palette of ivory, amber, smoky taupe and very deep warm charcoal. Full bleed edge to edge. Composition built for type overlay: upper 25% is empty luminous warm near-white ivory sky fading smoothly into a soft apricot horizon. Dark foreground silhouettes of wooded hills covering the bottom 40%, darkest at the bottom, flowing from left to right, with rich details at edges but the bottom center must be a quiet very dark uninterrupted area, no bright reflections there. Sophisticated and spacious. No letters, no typography, no interface, no logo, no border, no watermark.
+### 生成提示词
+
+> An original panoramic, edge-to-edge digital art landscape in soft Monet purples for the full-width footer of a personal AI researcher’s website. Ultra-wide 3:1 horizontal composition. A serene, airy computational dreamscape. Build a flowing 3D topographic landscape ENTIRELY out of a precise point cloud: thousands of tiny luminous lavender, pearl and icy periwinkle data particles arranged in gracefully curling rows and very fine continuous spline threads. They form a beautifully sculpted, billowing high ridge entering from the left edge, and a separate slightly higher curling ridge folding back into space on the far right. Asymmetric, stylish, strongly three-dimensional flowing abstract digital dunes with partly translucent layers and beautiful parallax-like depth. Have the most detailed sculptural wisps, filaments and softly glowing nodes on the mid-left and mid-right, framed by negative space. The central third is a very quiet, smooth, darker violet valley with a soft atmospheric gradient and only sparse particles. Soft color transitions inspired by Monet’s purple palette: powder lilac, light wisteria purple, pale lavender haze, cornflower periwinkle, iris violet and a subtle hint of blue. The upper 20% seamlessly dissolves into extremely pale misty lilac near-white. The lower area is rich, smooth muted twilight indigo-violet with soft purple depth, quite dark in the lower center so white contact text can be overlaid later. Elegant restrained luminous technology art, computational generative design, a sophisticated calm high-end 3D render, precise hair-thin linework and tiny lights in sharp focus in front, slightly out of focus in the distance. A few glimmering dust motes above the side ridges. No typography, no text, no letters, no logos, no watermarks, no frames. Absolutely no botanical elements, no flowers, no water lilies or leaves, no water or real mountains, no sun, no moon, no sunset or sunrise, no horizon line, no warm tones, no gold, no orange, no hot pink, no black background, no hard neon cyberpunk, no sci-fi HUD, no objects, no people, no oil paint textures.

@@ -30,7 +30,7 @@ npm run preview
 | 兴趣、钢琴与页尾联系 | `src/components/More.jsx`、`Footer.jsx` |
 | 导航、语言与主题 | `src/components/Header.jsx`、`src/context/LanguageContext.jsx`、`src/App.jsx` |
 | 动态锦鲤、全局和组件样式 | `src/components/Pond.jsx`、`src/index.css`、`src/App.css`、`src/css/` |
-| 简历、日落插画、分享封面 | `public/chenglin-xu-cv.pdf`、`public/shenzhen-bay.webp`、`public/og-cover.svg` 与同名 PNG |
+| 简历、紫色点阵插画、分享封面 | `public/chenglin-xu-cv.pdf`、`public/violet-waves.webp`、`public/og-cover.svg` 与同名 PNG |
 
 修改分享封面时，在本地预览中打开 `/chenglin/og-cover.svg`，以 1200 × 630、1 倍像素密度导出 `og-cover.png`。校徽来源见 [SOURCES.md](src/assets/logo/SOURCES.md)，界面和插画说明见 [DESIGN.md](DESIGN.md)。
 

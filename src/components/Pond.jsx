@@ -58,8 +58,8 @@ export default function Pond({ dark }) {
         const wide = matchMedia("(min-width: 1100px)");
         const reduced = matchMedia("(prefers-reduced-motion: reduce)");
         const palette = dark
-            ? ["#f3c17866", "#f6c57c99", "#ed9a3bc9", "#ffe0b0"]
-            : ["#db953779", "#d1852c8c", "#ce690ebd", "#512a12"];
+            ? ["#acb5f475", "#b4a8f69c", "#caaffacf", "#f6ecff"]
+            : ["#8798cb85", "#8e82c49e", "#7256adc4", "#3b295e"];
         const fish = Array.from(pond.current.children, (canvas, i) => {
             const ctx = canvas.getContext("2d");
             ctx.setTransform(2, 0, 0, 2, 0, 0);

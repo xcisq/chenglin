@@ -27,7 +27,8 @@ export default function App() {
     useEffect(() => {
         const theme = dark ? "dark" : "light";
         document.documentElement.dataset.theme = theme;
-        document.querySelector('meta[name="theme-color"]').content = dark ? "#1b1a18" : "#fffdf9";
+        const canvas = getComputedStyle(document.documentElement).getPropertyValue("--canvas");
+        document.querySelector('meta[name="theme-color"]').content = canvas.trim();
         try {
             localStorage.setItem("chenglin-theme", theme);
         } catch {
