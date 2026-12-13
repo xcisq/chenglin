@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
     <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
-      <stop stop-color="#fffdf9"/>
-      <stop offset=".54" stop-color="#fffdf9" stop-opacity="0"/>
+      <stop stop-color="#f8f7fe"/>
+      <stop offset=".54" stop-color="#f8f7fe" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <rect width="1200" height="630" fill="#fffdf9"/>
-  <image href="shenzhen-bay.webp" y="230" width="1200" height="400"/>
+  <rect width="1200" height="630" fill="#f8f7fe"/>
+  <image href="violet-waves.webp" y="230" width="1200" height="400"/>
   <rect y="230" width="1200" height="400" fill="url(#haze)"/>
   <image href="favicon.svg" x="564" y="38" width="72" height="54"/>
-  <g text-anchor="middle" font-family="Helvetica Neue, PingFang SC, sans-serif" fill="#27221f">
+  <g text-anchor="middle" font-family="Helvetica Neue, PingFang SC, sans-serif" fill="#28253f">
     <text x="600" y="182" font-size="82" font-weight="600" letter-spacing="-2">Chenglin Xu<tspan font-size="50" font-weight="500" letter-spacing="0" dx="26">徐程林</tspan></text>
-    <text x="600" y="250" font-size="30" fill="#52483d">香港中文大学（深圳） · 数据科学硕士生</text>
-    <text x="600" y="310" font-size="28" font-weight="500" fill="#924710">AI Agents · LLM Evaluation · AI Products</text>
+    <text x="600" y="250" font-size="30" fill="#46435f">香港中文大学（深圳） · 数据科学硕士生</text>
+    <text x="600" y="310" font-size="28" font-weight="500" fill="#594190">AI Agents · LLM Evaluation · AI Products</text>
   </g>
 </svg>
