@@ -1,0 +1,68 @@
+dialog {
+  padding: 0;
+  border: 0;
+  color: var(--text);
+  background: var(--canvas);
+  max-width: 100%;
+  max-height: 100dvh;
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: #15131099; }
+.story {
+  width: min(510px, 100% - 32px);
+  max-height: calc(100dvh - 32px);
+  border-radius: var(--radius-lg);
+}
+.story article { padding: 10px clamp(16px, 4vw, 30px) 22px; }
+.story-head, .story-controls, .story button, .story-progress {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+.story-head {
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--muted);
+  padding-bottom: 8px;
+}
+.story button { width: 42px; height: 42px; border-radius: var(--round); }
+.story button:disabled { opacity: .32; cursor: default; }
+.story-controls button:nth-child(2) { background: var(--text); color: var(--canvas); }
+.story-frame {
+  height: clamp(132px, 30vh, 234px);
+  background: white;
+  border-radius: var(--radius);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.story-frame img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+.story-frame.portrait { background: url("/shenzhen-bay.webp") center / cover; }
+.story-frame.portrait img {
+  height: 74%;
+  width: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #fff;
+}
+.story-text { padding-top: 18px; min-height: 186px; }
+.story-text:lang(en) { min-height: 205px; }
+.story-text h2 { font-size: clamp(22px, 5vw, 26px); line-height: 1.35; margin-bottom: 10px; }
+.story-text p { color: var(--body); font-size: 15px; }
+.story-text a { color: var(--accent-dark); }
+.story-progress { gap: 6px; }
+.story-progress button { flex: 1; position: relative; }
+.story-progress button::before, .story-progress span {
+  position: absolute;
+  content: "";
+  width: 100%;
+  height: 4px;
+  border-radius: 3px;
+  background: var(--divider);
+}
+.story-progress span { transform-origin: left; background: var(--accent); }
+@media (hover: hover) {
+  .story-head button:hover, .story-controls button:enabled:hover { background: var(--surface-strong); color: var(--text); }
+}

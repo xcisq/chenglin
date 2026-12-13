@@ -1,0 +1,132 @@
+/* Native cursors keep the hotspot at the tip, independent of the halo. */
+@media (any-hover: hover) and (any-pointer: fine) and (forced-colors: none) {
+  :root {
+    --plane: url("/cursors/plane-light.svg") 2 2, auto;
+    --hand: url("/cursors/hand-light.svg") 10 2, pointer;
+  }
+  :root[data-theme="dark"] {
+    --plane: url("/cursors/plane-dark.svg") 2 2, auto;
+    --hand: url("/cursors/hand-dark.svg") 10 2, pointer;
+  }
+  html, body, dialog { cursor: var(--plane); }
+  :is(p, blockquote, textarea, input, [contenteditable="true"], .publication-authors) { cursor: text; }
+  :is(a[href], button:enabled, summary, [role="button"]),
+  :is(a[href], button:enabled, summary, [role="button"]) * { cursor: var(--hand); }
+}
+
+.cursor-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  overflow: clip;
+  color: var(--text);
+}
+.cursor-halo, .cursor-wave, .cursor-water {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+}
+.cursor-halo, .cursor-wave {
+  border: 1px solid currentColor;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--canvas) 40%, transparent);
+}
+.cursor-halo {
+  width: 24px;
+  height: 24px;
+  margin: -12px;
+  opacity: .23;
+  transition: translate 95ms ease-out, scale 180ms ease, opacity 160ms ease;
+}
+.cursor-halo.on-control {
+  scale: 1.5;
+  opacity: .4;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+
+.cursor-wave {
+  width: 48px;
+  height: 48px;
+  margin: -24px;
+  animation: click-ring 460ms ease-out forwards;
+}
+.cursor-water {
+  width: 250px;
+  height: 164px;
+  margin: -82px -125px;
+  background: #216589;
+  mask: url("/cursors/ripples.svg") center / contain no-repeat;
+  animation: click-water 1250ms linear forwards;
+}
+[data-theme="dark"] .cursor-water { background: #89d5ff; }
+@keyframes click-ring {
+  from { scale: .2; opacity: .55; }
+  to { scale: 1.25; opacity: 0; }
+}
+@keyframes click-water {
+  from { scale: 0; opacity: .34; }
+  5% { scale: .22; opacity: .31; }
+  20% { scale: .45; opacity: .22; }
+  50% { scale: .71; opacity: .085; }
+  to { scale: 1; opacity: 0; }
+}
+
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :is(.nav-strip, .preferences button, .work-filters, .site-footer a) { position: relative; }
+
+  :where(#news-list li, .organization, .publication-card) {
+    position: relative;
+    isolation: isolate;
+    --light-x: calc(var(--pointer-x, 50%) + 14px);
+  }
+  :where(#news-list li, .organization, .publication-card)::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 2px -14px;
+    z-index: -1;
+    border-radius: 16px;
+    opacity: 0;
+    transform: scale(.985);
+    background: radial-gradient(ellipse at var(--light-x) 0%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 78%), var(--surface-card);
+    box-shadow: inset 0 1px 1px #ffffff26, 0 3px 16px #402a090a;
+    transition: opacity 190ms ease, transform 250ms var(--ease-editorial);
+  }
+  :where(#news-list li, .organization, .publication-card):hover::before {
+    opacity: 1;
+    transform: none;
+  }
+  .publication-card::before {
+    transform: none;
+    background: radial-gradient(circle 260px at var(--light-x) var(--pointer-y, 50%), color-mix(in srgb, var(--accent) 9%, transparent), transparent), var(--surface-card);
+  }
+  .publication-card:last-of-type::before,
+  .organization:last-child::before { bottom: -12px; }
+  .publication-card:first-of-type::before { top: -6px; }
+
+  @supports (mask-composite: exclude) {
+    :where(.nav-strip, .preferences button, .work-filters, .go-top, .site-footer a, .publication-card)::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      padding: 1.5px;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 190ms ease;
+      background: radial-gradient(circle 85px at var(--pointer-x, 50%) var(--pointer-y, 50%), #fff 5%, color-mix(in srgb, var(--accent) 64%, transparent) 42%, transparent);
+      mask: linear-gradient(white 0 0) content-box, linear-gradient(white 0 0);
+      mask-composite: exclude;
+    }
+    .publication-card::after {
+      inset: 2px -14px;
+      padding: 1px;
+      border-radius: 16px;
+      background: radial-gradient(circle 210px at var(--light-x) var(--pointer-y, 50%), var(--accent), transparent 95%), var(--divider-soft);
+    }
+    .publication-card:first-of-type::after { top: -6px; }
+    .publication-card:last-of-type::after { bottom: -12px; }
+    :where(.nav-strip, .preferences button, .work-filters, .go-top, .site-footer a, .publication-card):hover::after { opacity: 1; }
+  }
+}

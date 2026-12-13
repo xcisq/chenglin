@@ -2,13 +2,13 @@ import { MY_NAME, AUTHOR_SYMBOLS, tagColors } from "../data/publications.js";
 
 export function VenueTags({ venues }) {
     return (
-        <div className="publication-venue">
+        <span className="publication-venue">
             {venues.map((venue) => (
                 <span key={venue.name} className={`venue-tag ${tagColors[venue.type]}`}>
                     {venue.name}
                 </span>
             ))}
-        </div>
+        </span>
     );
 }
 

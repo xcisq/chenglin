@@ -1,8 +1,8 @@
 import ailaImage from "../assets/aila.svg";
 import ailaImageEn from "../assets/aila-en.svg";
-import mgalImage from "../assets/mgal.webp";
+import mgalImage from "../assets/mgal-overview.webp";
 import freeAiDrawImage from "../assets/free-ai-draw.webp";
-import paperdrawImage from "../assets/paperdraw-first-page.png";
+import paperdrawImage from "../assets/paperdraw-ui.webp";
 
 export const MY_NAME = "Chenglin Xu";
 
@@ -11,7 +11,7 @@ const publicationEntries = [
         id: "aila",
         title: "AILA：自动化提示词优化系统",
         titleEn: "AILA: Automated Prompt Optimization System",
-        abstract: "把错误归因、策略生成、多版本并行评测与早停选优串联为自动迭代闭环，让业务团队可对比、可回溯地推进提示词调优，减少反复人工试错。",
+        abstract: "系统分析模型出错的原因，生成多版提示词并行评测。业务团队可以对比得分，选择最佳版本，也可以随时回退。",
         abstractEn: "Connects error attribution, strategy generation, parallel evaluation, and early-stopping selection into an automated iteration loop so product teams can compare revisions systematically instead of relying on manual trial and error.",
         role: "字节跳动 DMC · 需求分析、指标定义、系统架构与 MVP 实现",
         roleEn: "ByteDance DMC · Requirements, metrics, architecture, and MVP delivery",
@@ -60,7 +60,7 @@ const publicationEntries = [
         id: "mgal",
         title: "MGAL: A Multilingual Granularity-Aware Long-Context Benchmark",
         titleEn: "MGAL: A Multilingual Granularity-Aware Long-Context Benchmark",
-        abstract: "基于联合国多语言长文档，从词、句、段落到全文四层粒度系统评测大模型长上下文理解能力，精确定位模型在不同层级的理解缺陷。",
+        abstract: "用联合国六种语言的长文档，分别测试大模型在词、句、段落和全文四个层面的理解能力，找出模型在哪一层容易出错。",
         abstractEn: "Evaluates long-context LLM comprehension across word, sentence, paragraph, and document granularities using UN multilingual long-form documents to pinpoint where comprehension breaks down.",
         role: "第二作者 · 设计六种问题生成策略，主导词级评估方案与工程实现",
         roleEn: "Second author · Designed six question-generation strategies and led word-level evaluation and engineering",
@@ -79,13 +79,14 @@ const publicationEntries = [
         ],
         venues: [{ name: "ICML 2026", type: "conference" }],
         links: {
+            github: "https://github.com/ee666ee/MGAL",
             arxiv: "https://arxiv.org/abs/2608.20853",
             pdf: "https://arxiv.org/pdf/2608.20853",
             openreview: "https://openreview.net/forum?id=RdLSJ5CJsr",
         },
         image: mgalImage,
-        imageWidth: 927,
-        imageHeight: 1200,
+        imageWidth: 1070,
+        imageHeight: 475,
         tags: ["Long Context", "Multilingual", "Benchmark", "LLM Evaluation"],
         metrics: {
             zh: [
@@ -190,8 +191,8 @@ const publicationEntries = [
             page: "https://www.sciencedirect.com/science/article/pii/S2468502X2600029X",
         },
         image: paperdrawImage,
-        imageWidth: 1174,
-        imageHeight: 1578,
+        imageWidth: 1303,
+        imageHeight: 682,
         tags: ["LLM", "Visualization", "Multi-objective Optimization", "RAG"],
         metrics: {
             zh: [

@@ -1,6 +1,6 @@
 import Hero from "../components/Hero";
+import News from "../components/News";
 import Education from "../components/Education";
-import About from "../components/About";
 import Internship from "../components/Internship";
 import Publications from "../components/Publications";
 import SelectedAwards from "../components/SelectedAwards";
@@ -9,21 +9,17 @@ import Footer from "../components/Footer";
 
 export default function Home() {
     return (
-        <div className="main-layout" id="top">
-            <aside className="left-hero" aria-label="个人资料">
+        <>
+            <main id="main-content" tabIndex={-1}>
                 <Hero />
-            </aside>
-            <main className="right-content">
-                <div className="content-inner">
-                    <Education />
-                    <About />
-                    <Internship />
-                    <Publications />
-                    <SelectedAwards />
-                    <More />
-                </div>
-                <Footer />
+                <News />
+                <Publications />
+                <Internship />
+                <Education />
+                <SelectedAwards />
+                <More />
             </main>
-        </div>
+            <Footer />
+        </>
     );
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import Dialog from "./Dialog";
 import { ArrowUpRight, X } from "lucide-react";
 import { getPaperLinks } from "../data/publications.js";
 import { VenueTags, AuthorList, PaperTag } from "./PaperMeta.jsx";
@@ -22,33 +22,8 @@ const drawerCopy = {
 };
 
 export default function ProjectDrawer({ project, language, onClose }) {
-    const closeButtonRef = useRef(null);
     const isChinese = language === "zh";
     const text = drawerCopy[language];
-
-    useEffect(() => {
-        if (!project) return undefined;
-
-        const previousOverflow = document.body.style.overflow;
-        const previousFocused = document.activeElement;
-        document.body.style.overflow = "hidden";
-        closeButtonRef.current?.focus();
-
-        const handleKeyDown = (event) => {
-            if (event.key === "Escape") onClose();
-        };
-
-        window.addEventListener("keydown", handleKeyDown);
-        return () => {
-            document.body.style.overflow = previousOverflow;
-            window.removeEventListener("keydown", handleKeyDown);
-            if (previousFocused instanceof HTMLElement) {
-                previousFocused.focus();
-            }
-        };
-    }, [project, onClose]);
-
-    if (!project) return null;
 
     const titleText = isChinese ? project.title : project.titleEn;
     const image = !isChinese && project.imageEn ? project.imageEn : project.image;
@@ -57,23 +32,11 @@ export default function ProjectDrawer({ project, language, onClose }) {
     const study = project.caseStudy?.[language];
 
     return (
-        <div
-            className="drawer-backdrop"
-            role="presentation"
-            onClick={(event) => {
-                if (event.target === event.currentTarget) onClose();
-            }}
-        >
-            <aside
-                className="project-drawer"
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="drawer-project-title"
-            >
+        <Dialog className="drawer-backdrop" titleId="drawer-project-title" onClose={onClose}>
+            <article className="project-drawer">
                 <div className="drawer-topbar">
                     <VenueTags venues={project.venues} />
                     <button
-                        ref={closeButtonRef}
                         type="button"
                         className="drawer-close"
                         onClick={onClose}
@@ -156,7 +119,7 @@ export default function ProjectDrawer({ project, language, onClose }) {
                         </div>
                     )}
                 </div>
-            </aside>
-        </div>
+            </article>
+        </Dialog>
     );
 }

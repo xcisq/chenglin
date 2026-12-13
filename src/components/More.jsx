@@ -1,28 +1,55 @@
+import { useEffect, useRef } from "react";
 import { useLanguage } from "../context/useLanguage";
-import "../css/All.css";
+
+const notes = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B", "C"];
+
+function Piano({ zh }) {
+    const audio = useRef();
+    useEffect(() => () => { audio.current?.close(); }, []);
+
+    async function play(index) {
+        const context = audio.current ??= new AudioContext();
+        if (context.state === "suspended") await context.resume();
+        const now = context.currentTime;
+        const frequency = 261.626 * 2 ** (index / 12);
+        const gain = context.createGain();
+        gain.gain.setValueAtTime(0, now);
+        gain.gain.linearRampToValueAtTime(.08, now + .012);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + 1.45);
+        gain.connect(context.destination);
+        for (const harmonic of [1, 2, 3]) {
+            const voice = context.createOscillator();
+            const level = context.createGain();
+            voice.frequency.value = frequency * harmonic;
+            level.gain.value = 1 / harmonic ** 2;
+            voice.connect(level).connect(gain);
+            voice.start(now);
+            voice.stop(now + 1.5);
+        }
+    }
+
+    return (
+        <div className="piano" role="group" aria-label={zh ? "试弹钢琴" : "Play the piano"}>
+            {notes.map((note, i) => (
+                <button key={i} className={note.endsWith("♯") ? "sharp" : "natural"}
+                    aria-label={note + (i === 12 ? 5 : 4)} onClick={() => play(i)} />
+            ))}
+        </div>
+    );
+}
 
 export default function More() {
     const { language } = useLanguage();
-    const isChinese = language === "zh";
-
+    const zh = language === "zh";
     return (
-        <section className="section" id="more">
-            <div className="section-heading">
-                <h2 className="card-title">{isChinese ? "技术之外" : "Beyond tech"}</h2>
+        <section className="section more" id="more">
+            <div>
+                <div className="section-heading">
+                    <h2>{zh ? "技术之外" : "Beyond tech"}</h2>
+                </div>
+                <p>{zh ? "写代码之外，我喜欢弹钢琴、打乒乓球，也常听林俊杰的歌。这里留了一个八度，你可以随手弹几下。" : "When I’m away from my computer, I play piano and table tennis, and listen to JJ Lin. I’ve left you an octave to play with."}</p>
             </div>
-            <div className="more">
-                {isChinese ? (
-                    <>
-                        <p>技术之外，我喜欢钢琴和乒乓球。练琴让我保持专注与节奏感，乒乓球则是我放松身心、保持活力的方式。</p>
-                        <p>我也喜欢听歌，尤其喜欢林俊杰的作品。音乐是我生活中重要的放松方式。</p>
-                    </>
-                ) : (
-                    <>
-                        <p>Outside of technology, I enjoy playing the piano and table tennis. Practicing piano helps me stay focused and develop a sense of rhythm, while table tennis helps me relax and stay active.</p>
-                        <p>I also enjoy listening to music, especially songs by JJ Lin. Music is an important way for me to unwind.</p>
-                    </>
-                )}
-            </div>
+            <Piano zh={zh} />
         </section>
     );
 }

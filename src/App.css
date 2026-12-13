@@ -1,85 +1,40 @@
-#root {
-  width: 100%;
+#top { isolation: isolate; }
+#main-content {
+  width: min(var(--content-width), 100% - 2 * var(--gutter));
+  margin: auto;
+  padding-block: clamp(96px, 7.5vw, 106px) var(--section-space);
 }
-
-.App {
-  min-height: 100vh;
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+  padding: 8px 16px;
+  background: var(--surface-card);
+  transform: translateY(-160%);
 }
-
-.main-layout {
-  display: grid;
-  grid-template-columns: minmax(320px, 36vw) minmax(0, 1fr);
-  margin-top: 64px;
+.skip:focus { transform: none; }
+.pond {
+  z-index: -1;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
 }
-
-.left-hero {
-  position: sticky;
-  top: 64px;
-  align-self: start;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: calc(100vh - 64px);
-  padding: 2rem;
-  border-right: 1px solid var(--divider);
-  background: var(--cloud-line-soft), var(--canvas);
+.pond canvas {
+  position: absolute;
+  width: min(25vw, (100vw - var(--content-width)) / 2);
+  height: auto;
 }
-
-.right-content {
-  min-width: 0;
-  padding: 3.5rem clamp(2rem, 5vw, 6rem) 1.5rem;
-  background: var(--canvas);
+.pond canvas:first-child { left: 0; top: 52%; }
+.pond canvas:last-child { right: 0; top: 12%; }
+@media (max-width: 1099px) {
+  .pond { display: none; }
 }
-
-.content-inner,
-.site-footer {
-  width: 100%;
-  max-width: 780px;
-  margin-inline: auto;
+@media (max-width: 700px) {
+  #main-content { padding-top: 84px; }
+  :root { scroll-padding-top: 78px; }
 }
-
-.site-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.5rem 0 0.5rem;
-  border-top: 1px solid var(--divider);
-  color: var(--muted);
-  font-family: var(--font-ui);
-  font-size: 0.75rem;
-}
-
-.site-footer a {
-  color: var(--accent-dark);
-}
-
-@media (max-width: 1000px) {
-  .main-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .left-hero {
-    position: relative;
-    top: 0;
-    width: 100%;
-    height: auto;
-    padding: 2rem 1.25rem;
-    border-right: 0;
-    border-bottom: 1px solid var(--divider);
-  }
-
-  .right-content {
-    padding: 2.25rem 1.25rem 1.25rem;
-  }
-}
-
-@media (max-width: 520px) {
-  .right-content {
-    padding-inline: 1rem;
-  }
-
-  .site-footer {
-    flex-direction: column;
-    gap: 0.25rem;
-  }
+@media (max-width: 375px) {
+  :root { --gutter: 16px; }
 }

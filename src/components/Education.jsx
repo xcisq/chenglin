@@ -1,7 +1,7 @@
 import { useLanguage } from "../context/useLanguage";
 import cuhkShenzhenLogo from "../assets/logo/cuhk-shenzhen-logo.webp";
 import upcLogo from "../assets/logo/upc-logo.webp";
-import "../css/All.css";
+import EnglishProficiency from "./EnglishProficiency";
 
 const education = {
     zh: [
@@ -19,7 +19,7 @@ const education = {
             id: "upc",
             university: "中国石油大学（华东）",
             college: "计算机科学与技术学院",
-            degree: "智能科学与技术 · 本科",
+            degree: "智能科学与技术本科",
             period: "2022.09 至 2026.06",
             location: "青岛",
             logo: upcLogo,
@@ -50,78 +50,27 @@ const education = {
     ],
 };
 
-const englishCopy = {
-    zh: {
-        label: "英语能力",
-        ieltsTag: "Academic",
-        cetTag: "大学英语六级",
-    },
-    en: {
-        label: "English proficiency",
-        ieltsTag: "Academic",
-        cetTag: "College English Test Band 6",
-    },
-};
-
 export default function Education() {
     const { language } = useLanguage();
-    const eng = englishCopy[language];
-
     return (
         <section className="section" id="education">
             <div className="section-heading">
-                <h2 className="card-title">{language === "zh" ? "教育背景" : "Education"}</h2>
+                <h2>{language === "zh" ? "教育背景" : "Education"}</h2>
             </div>
-            <div className="education-list">
-                {education[language].map((edu) => (
-                    <article key={edu.university} className={`education-item education-${edu.id}`}>
-                        <div className="education-brand">
-                            <img
-                                src={edu.logo}
-                                alt={edu.alt}
-                                className="education-logo"
-                                width={edu.id === "cuhk-shenzhen" ? 697 : 200}
-                                height={edu.id === "cuhk-shenzhen" ? 100 : 200}
-                                loading="eager"
-                                decoding="async"
-                            />
-                            <div className="education-header">
-                                <div>
-                                    <h3 className="education-university">{edu.university}</h3>
-                                    <p className="education-degree"><strong>{edu.degree}</strong> · {edu.college}</p>
-                                </div>
-                                <div className="education-period">
-                                    <time>{edu.period}</time>
-                                    <span className="education-location">{edu.location}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-                ))}
-            </div>
-
-            <div className="english-strip" id="english-proficiency" aria-label={eng.label}>
-                <div className="english-card english-card-primary">
-                    <div className="english-card-meta">
-                        <span className="english-eyebrow">{eng.label}</span>
-                        <div className="english-name-row">
-                            <span className="english-name">IELTS</span>
-                            <span className="english-pill">{eng.ieltsTag}</span>
-                        </div>
+            {education[language].map(edu => (
+                <article key={edu.id} className={"organization education-" + edu.id}>
+                    <img className="org-logo" src={edu.logo} alt={edu.alt} width="44" height="44" fetchPriority="low" />
+                    <div className="org-name">
+                        <h3>{edu.university}</h3>
+                        <p>{edu.degree} · {edu.college}</p>
                     </div>
-                    <div className="english-score-display" aria-label="IELTS 6.5">
-                        <strong>6.5</strong>
-                        <span>/ 9.0</span>
+                    <div className="org-period">
+                        <time>{edu.period}</time>
+                        <span>{edu.location}</span>
                     </div>
-                </div>
-                <div className="english-card english-card-secondary">
-                    <div className="english-card-meta">
-                        <span className="english-eyebrow">CET-6</span>
-                        <span className="english-subnote">{eng.cetTag}</span>
-                    </div>
-                    <strong className="english-secondary-score">536</strong>
-                </div>
-            </div>
+                </article>
+            ))}
+            <EnglishProficiency />
         </section>
     );
 }
