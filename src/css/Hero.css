@@ -168,3 +168,11 @@
   .meet { align-self: flex-start; }
 }
 .intro-text a[href="#free-ai-draw"] { white-space: nowrap; }
+.intro-text .tool-link { white-space: nowrap; }
+.intro-text .tool-link img {
+  width: 1.12em;
+  height: 1.12em;
+  vertical-align: -.18em;
+  margin: 0 .28em 0 0;
+}
+.tool-link s { text-decoration-thickness: 1.5px; }

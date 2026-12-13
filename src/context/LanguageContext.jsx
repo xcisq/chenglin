@@ -30,8 +30,8 @@ export function LanguageProvider({ children }) {
             ? "徐程林 Chenglin Xu | 个人主页"
             : "Chenglin Xu | Personal Homepage";
         const description = isChinese
-            ? "徐程林（Chenglin Xu）的个人主页：香港中文大学（深圳）数据科学硕士，聚焦 Agent 系统、AI 产品、大模型评测、全栈开发与交互设计。"
-            : "Personal homepage of Chenglin Xu, M.Sc. in Data Science at CUHK(SZ): Agent systems, AI products, LLM evaluation, full-stack development, and UI craft.";
+            ? "我是徐程林，在香港中文大学（深圳）读数据科学硕士。我研究智能体和大模型评测，也喜欢做 AI 绘图工具。这里有我的论文、项目和近况。"
+            : "I’m Chenglin Xu, a Data Science master’s student at CUHK-Shenzhen. I study AI agents and LLM evaluation, and build tools for drawing and editing diagrams.";
 
         document.documentElement.lang = isChinese ? "zh-CN" : "en";
         document.title = title;

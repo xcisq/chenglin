@@ -45,9 +45,9 @@ export default function More() {
         <section className="section more" id="more">
             <div>
                 <div className="section-heading">
-                    <h2>{zh ? "技术之外" : "Beyond tech"}</h2>
+                    <h2>{zh ? "写代码之外" : "Off the clock"}</h2>
                 </div>
-                <p>{zh ? "写代码之外，我喜欢弹钢琴、打乒乓球，也常听林俊杰的歌。这里留了一个八度，你可以随手弹几下。" : "When I’m away from my computer, I play piano and table tennis, and listen to JJ Lin. I’ve left you an octave to play with."}</p>
+                <p>{zh ? "我喜欢弹钢琴、打乒乓球，也常听林俊杰的歌。这里刚好有一个八度，你能弹出哪首歌的前奏？" : "I play the piano and table tennis, and I’m a fan of JJ Lin. You’ve got one octave here. What song can you play with it?"}</p>
             </div>
             <Piano zh={zh} />
         </section>

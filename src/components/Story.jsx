@@ -9,23 +9,23 @@ import "../css/Story.css";
 const slides = [
     {
         image: profile,
-        zh: ["你好，我是徐程林", "在青岛读完智能科学与技术本科后，我来到深圳，在香港中文大学（深圳）攻读数据科学硕士。"],
-        en: ["Hi, I’m Chenglin", "After studying intelligent science and technology in Qingdao, I moved to Shenzhen for my master’s in Data Science at CUHK-Shenzhen."],
+        zh: ["你好，我是徐程林！", "我在青岛读了四年本科，学的是智能科学与技术。毕业后，我来到香港中文大学（深圳）读数据科学硕士。"],
+        en: ["Hi, I’m Chenglin!", "I spent four years in Qingdao studying Intelligent Science and Technology. Now I’m in Shenzhen, working on my master’s in Data Science at CUHK-Shenzhen."],
     },
     {
         project: "mgal",
-        zh: ["模型读懂了长文吗？", "在 MGAL 中，我和合作者用六种语言的联合国文档测试大模型。我负责词级评测，研究模型能否在长文中找到准确的词。"],
-        en: ["Can models read long texts?", "For MGAL we tested language models on UN documents in six languages. I led the word-level evaluation to check whether models could locate precise words in long texts."],
+        zh: ["能找到那个词吗？", "我们用联合国文件的六种语言版本来测试大模型。在 MGAL 里，我负责词级评测，看模型能不能在长文里准确找到指定的词。"],
+        en: ["Can you find that word?", "For MGAL, we tested models on UN documents in six languages. I designed the tests that ask a model to find a specific word in a long document."],
     },
     {
         project: "aila",
-        zh: ["从错例改进提示词", "在字节跳动，我设计并实现了 AILA。它分析模型犯过的错，并行比较不同提示词。抖音电商帧意图检测的准确率从 65% 提升至 92%。"],
-        en: ["Learning from errors", "At ByteDance, I built AILA to analyze errors and compare prompts in parallel. Accuracy on a Douyin e-commerce intent detection task rose from 65% to 92%."],
+        zh: ["模型又答错了，改哪里？", "在字节跳动，我做了一个叫 AILA 的工具。它从模型答错的例子里找原因，试着改写提示词，再把几个版本放到一起比较。"],
+        en: ["Where did the model go wrong?", "At ByteDance, I built AILA. It looks at the examples a model gets wrong, rewrites the prompt and tests several versions side by side."],
     },
     {
         project: "free-ai-draw",
-        zh: ["让 AI 画的图也能改", "从 PaperDraw 到 XAI Board，我一直在想怎样让人接着 AI 的草稿画下去。如果你也对 AI 产品和交互设计感兴趣，欢迎给我写信。"],
-        en: ["A diagram you can edit", "From PaperDraw to XAI Board, I’ve worked on helping people refine an AI draft by hand. If you also think about AI products and interaction design, I’d love to hear from you."],
+        zh: ["接下来，轮到你画了", "做 PaperDraw 和 XAI Board 时，我想让人能接着 AI 的草稿画下去。如果你也在做 AI 工具，或者有一张特别难画的图，欢迎写信聊聊！"],
+        en: ["After the first draft", "With PaperDraw and XAI Board, I wanted people to be able to pick up where the AI left off. Building an AI tool or stuck on a tricky diagram? I’d love to hear from you!"],
     },
 ];
 

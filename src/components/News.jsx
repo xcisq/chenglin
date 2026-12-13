@@ -5,28 +5,28 @@ import { useLanguage } from "../context/useLanguage";
 const news = [
     {
         date: "2026-09",
-        zh: <>进入香港中文大学（深圳）数据科学学院，攻读数据科学理学硕士。</>,
-        en: <>Started my master’s in Data Science at The Chinese University of Hong Kong, Shenzhen.</>,
+        zh: <>从青岛来到深圳！我开始在香港中文大学（深圳）读数据科学硕士了。</>,
+        en: <>I moved from Qingdao to Shenzhen to start my master’s in Data Science at CUHK-Shenzhen!</>,
     },
     {
         date: "2026-06",
-        zh: <>多语言长文本评测论文 <a href="#mgal">MGAL</a> 被 <strong>ICML 2026</strong> 接收，我是第二作者。</>,
-        en: <>Our paper <a href="#mgal">MGAL</a> was accepted at <strong>ICML 2026</strong>. I’m the second author.</>,
+        zh: <>我们的多语言长文本评测论文 <a href="#mgal">MGAL</a> 被 <strong>ICML 2026</strong> 接收了！感谢所有合作者。</>,
+        en: <>Our paper <a href="#mgal">MGAL</a> was accepted at <strong>ICML 2026</strong>! Many thanks to my coauthors.</>,
     },
     {
         date: "2026-06",
-        zh: <><a href="#paperdraw">PaperDraw</a> 获 <strong>Visual Informatics</strong> 录用，我是第三作者（学生二作）。</>,
-        en: <><strong>Visual Informatics</strong> accepted <a href="#paperdraw">PaperDraw</a>. I’m the third author and second student author.</>,
+        zh: <><strong>Visual Informatics</strong> 录用了我们关于科研绘图的论文 <a href="#paperdraw">PaperDraw</a>！</>,
+        en: <>Our paper on drawing scientific diagrams, <a href="#paperdraw">PaperDraw</a>, was accepted by <strong>Visual Informatics</strong>!</>,
     },
     {
         date: "2026-06",
-        zh: <>结束字节跳动 DMC 实习，<a href="#aila">AILA</a> 核心任务准确率从 <strong>65% 提升至 92%</strong>。</>,
-        en: <>Completed my ByteDance internship. <a href="#aila">AILA</a> improved core task accuracy from <strong>65% to 92%</strong>.</>,
+        zh: <>结束了在字节跳动的实习。用 <a href="#aila">AILA</a> 优化提示词后，抖音电商帧意图检测的准确率从 <strong>65% 提升到 92%</strong>。</>,
+        en: <>I wrapped up my internship at ByteDance. With <a href="#aila">AILA</a>, accuracy on our frame intent detection task rose from <strong>65% to 92%</strong>.</>,
     },
     {
         date: "2025-11",
-        zh: <>加入字节跳动 DMC 团队，参与提示词自动优化和电商搜索问题聚类。</>,
-        en: <>Joined ByteDance DMC to work on prompt optimization and e-commerce search issue clustering.</>,
+        zh: <>加入字节跳动 DMC 团队，开始研究怎么自动改进提示词、给电商搜索问题分类。</>,
+        en: <>I joined the DMC team at ByteDance to work on prompt optimization and clustering issues in e-commerce search.</>,
     },
 ];
 

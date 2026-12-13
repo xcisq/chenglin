@@ -28,13 +28,13 @@ export default function Internship() {
                 <ul className="exp-details">
                     {zh ? (
                         <>
-                            <li>主导 <a href="#aila">AILA</a> 提示词优化系统的设计与实现。系统自动分析错例，并行评测候选版本，支持早停和回滚。抖音电商帧意图检测准确率从 <strong>65% 提升至 92%</strong>，处理效率提升 5 倍，单轮迭代从一两天缩短到几小时。</li>
-                            <li>用大模型分层描述电商搜索问题，结合语义编码、UMAP 和 HDBSCAN 对 <strong>7.4 万余条</strong>样本聚类。通过历史簇对齐、噪声再聚类和 AILA 调优，非噪声样本的聚类准确率达到 <strong>98.48%</strong>。</li>
+                            <li>我设计并实现了 <a href="#aila">AILA</a>，让团队可以同时测试多版提示词。原来要花一两天的调优，现在几小时就能完成。抖音电商帧意图检测的准确率从 <strong>65% 提升到 92%</strong>，处理效率提升 5 倍。</li>
+                            <li>我还给 <strong>7.4 万余条</strong>电商搜索问题做了聚类。先用大模型分层描述问题，再用语义向量、UMAP 和 HDBSCAN 分组。与历史结果对齐、重新聚类噪声样本并用 AILA 调优后，非噪声样本的聚类准确率达到 <strong>98.48%</strong>。</li>
                         </>
                     ) : (
                         <>
-                            <li>Led the design and implementation of <a href="#aila">AILA</a>, a tool for prompt optimization with error analysis, parallel evaluation, early stopping, and rollback. Accuracy on Douyin e-commerce frame intent detection rose <strong>from 65% to 92%</strong>. Throughput increased fivefold and each iteration took hours instead of one or two days.</li>
-                            <li>Clustered <strong>74,000+ search issues</strong> using LLM descriptions, embeddings, UMAP, and HDBSCAN. Aligning historical clusters, reclustering outliers, and tuning prompts with AILA brought accuracy on non-noise samples to <strong>98.48%</strong>.</li>
+                            <li>I built <a href="#aila">AILA</a> so the team could test several prompts at once. A round of tuning went from one or two days to a few hours. On Douyin’s e-commerce frame intent detection task, accuracy rose <strong>from 65% to 92%</strong> and throughput grew fivefold.</li>
+                            <li>I grouped <strong>over 74,000 e-commerce search issues</strong> using LLM descriptions, embeddings, UMAP and HDBSCAN. After I matched the groups to past clusters, reclustered outliers and tuned the prompts with AILA, accuracy on non-noise samples reached <strong>98.48%</strong>.</li>
                         </>
                     )}
                 </ul>

@@ -6,17 +6,17 @@ import "../css/ProjectDrawer.css";
 
 const drawerCopy = {
     zh: {
-        close: "关闭案例详情",
-        context: "背景与问题",
-        decisions: "设计与系统决策",
-        outcomes: "成果与影响",
+        close: "关闭详情",
+        context: "为什么做",
+        decisions: "怎么做的",
+        outcomes: "结果如何",
         links: "相关链接",
     },
     en: {
-        close: "Close case study",
-        context: "Context & Problem",
-        decisions: "Design & Engineering Decisions",
-        outcomes: "Outcomes",
+        close: "Close details",
+        context: "The question",
+        decisions: "How it works",
+        outcomes: "Results",
         links: "Links",
     },
 };
