@@ -5,7 +5,7 @@
   align-items: start;
   gap: 13px 6.5%;
 }
-.profile h1, .email, .quick-links, .quick-links a, .meet, .meet > span, .copy-button {
+.profile h1, .email, .quick-links, .quick-links a, .resume-trigger, .meet, .meet > span, .copy-button {
   display: flex;
   align-items: center;
 }
@@ -106,7 +106,7 @@
   padding: 4px;
   border-radius: var(--round);
 }
-.quick-links a {
+.quick-links > a, .resume-trigger {
   position: relative;
   justify-content: center;
   gap: 4px;
@@ -117,8 +117,46 @@
   border-radius: var(--round);
   transition: transform 150ms var(--ease-editorial);
 }
-.quick-links a[download] { padding-inline: 6px; }
-.quick-links a:focus-visible { outline-color: white; outline-offset: 1px; }
+.quick-links > a:focus-visible, .resume-trigger:focus-visible { outline-color: white; outline-offset: 1px; }
+.resume-trigger { gap: 2px; padding-inline: 4px; }
+.resume-trigger[aria-expanded="true"] { background: #ffffff26; }
+.resume-trigger[aria-expanded="true"] svg:last-child { transform: rotate(180deg); }
+/* The transparent padding keeps the pointer over the menu on the way up. */
+#resume-options {
+  position: absolute;
+  bottom: calc(100% - 4px);
+  left: 0;
+  width: 100%;
+  z-index: 2;
+  padding-bottom: 8px;
+}
+.resume-options {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  background: var(--surface-card);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 24px #160f3833;
+}
+.resume-options a {
+  flex: 1 0 auto;
+  gap: 4px;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 2px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 530;
+  white-space: nowrap;
+  border-radius: 8px;
+}
+.resume-options svg { width: 14px; height: 14px; color: var(--accent-dark); }
+@media (max-width: 875px) {
+  .resume-options a { font-size: 12px; }
+}
+.resume-options a:is(:hover, :focus-visible) { background: var(--surface); color: var(--accent-dark); }
+.resume-options a:focus-visible { outline-offset: -2px; }
 .profile-photo figure:active, .profile-photo figure:focus-within { transform: none; }
 .email { justify-content: center; font-size: 14px; margin: 9px 0 -4px; }
 .email .copy-button { flex-shrink: 0; }
@@ -144,7 +182,7 @@
 .wave i { width: 2px; background: var(--accent); border-radius: 2px; }
 @media (hover: hover) {
   .profile-photo figure:hover { transform: rotate(0deg) translateY(-3px); }
-  .quick-links a:hover { transform: translateY(-2px); background: #fff2; }
+  .quick-links > a:hover { transform: translateY(-2px); background: #fff2; }
   .quick-links a:hover .tooltip { opacity: 1; }
   .meet:hover span:first-child { background: var(--accent-dark); color: var(--canvas); }
   .meet:hover .wave i { animation: beat .55s ease-in-out infinite alternate; }
@@ -162,7 +200,7 @@
   .profile-photo { width: 220px; }
   .profile-photo figure > img { aspect-ratio: 1.07; }
   .quick-links { inset: auto 7px 7px; padding: 2px; }
-  .quick-links a { font-size: 12px; }
+  .quick-links > a, .resume-trigger { font-size: 12px; }
   .email { margin: 4px -8px -4px; }
   .intro-text { font-size: 15px; }
   .meet { align-self: flex-start; }

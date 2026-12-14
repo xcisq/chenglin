@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import { BookOpen, Check, Copy, FileDown, Github, Mail, Play } from "lucide-react";
+import { BookOpen, Check, Copy, Github, Mail, Play } from "lucide-react";
 import profile from "../assets/profile-lifestyle.webp";
 import { useLanguage } from "../context/useLanguage";
 import About from "./About";
+import ResumeDownload from "./ResumeDownload";
 import Story from "./Story";
 import "../css/Hero.css";
 
 const email = "226040339@link.cuhk.edu.cn";
 const links = [
     { icon: Mail, zh: "发邮件", en: "Email", url: "mailto:" + email },
-    { icon: FileDown, zh: "下载简历", en: "Download CV", url: import.meta.env.BASE_URL + "chenglin-xu-cv.pdf", download: "Chenglin_Xu_CV.pdf" },
+    { download: true },
     { icon: Github, zh: "GitHub", en: "GitHub", url: "https://github.com/xcisq" },
     { icon: BookOpen, zh: "arXiv", en: "arXiv", url: "https://arxiv.org/abs/2608.20853" },
 ];
@@ -72,11 +73,10 @@ export default function Hero() {
                     <img src={profile} width="960" height="1200" fetchPriority="high"
                         alt={zh ? "林荫道旁的徐程林" : "Chenglin Xu on a tree-lined avenue"} />
                     <div className="quick-links" role="group" aria-label={zh ? "联系方式与简历" : "Contact and CV"}>
-                        {links.map(link => (
-                            <a key={link.en} href={link.url} download={link.download} aria-label={link[language]}
+                        {links.map(link => link.download ? <ResumeDownload key="resume" /> : (
+                            <a key={link.en} href={link.url} aria-label={link[language]}
                                 target={link.url.startsWith("https") ? "_blank" : undefined} rel="noopener noreferrer">
                                 <link.icon size={19} strokeWidth={1.8} />
-                                {link.download && <span>{zh ? "简历" : "CV"}</span>}
                                 <span className="tooltip" aria-hidden="true">{link[language]}</span>
                             </a>
                         ))}
