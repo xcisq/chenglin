@@ -5,28 +5,28 @@ import { useLanguage } from "../context/useLanguage";
 const news = [
     {
         date: "2026-09",
-        zh: <>从青岛来到深圳！我开始在香港中文大学（深圳）读数据科学硕士了。</>,
-        en: <>I moved from Qingdao to Shenzhen to start my master’s in Data Science at CUHK-Shenzhen!</>,
+        zh: <>入读香港中文大学（深圳）数据科学理学硕士项目。</>,
+        en: <>Began the M.Sc. program in Data Science at The Chinese University of Hong Kong, Shenzhen.</>,
     },
     {
         date: "2026-06",
-        zh: <>我们的多语言长文本评测论文 <a href="#mgal">MGAL</a> 被 <strong>ICML 2026</strong> 接收了！感谢所有合作者。</>,
-        en: <>Our paper <a href="#mgal">MGAL</a> was accepted at <strong>ICML 2026</strong>! Many thanks to my coauthors.</>,
+        zh: <>多语言长文本评测论文 <a href="#mgal">MGAL</a> 获 <strong>ICML 2026</strong> 录用。</>,
+        en: <><strong>ICML 2026</strong> accepted our paper on <a href="#mgal">MGAL</a>, a multilingual benchmark for long-context evaluation.</>,
     },
     {
         date: "2026-06",
-        zh: <><strong>Visual Informatics</strong> 录用了我们关于科研绘图的论文 <a href="#paperdraw">PaperDraw</a>！</>,
-        en: <>Our paper on drawing scientific diagrams, <a href="#paperdraw">PaperDraw</a>, was accepted by <strong>Visual Informatics</strong>!</>,
+        zh: <>关于科研流程图自动生成的论文 <a href="#paperdraw">PaperDraw</a> 获 <strong>Visual Informatics</strong> 录用。</>,
+        en: <><strong>Visual Informatics</strong> accepted our paper on <a href="#paperdraw">PaperDraw</a>, a system for generating scientific pipeline diagrams.</>,
     },
     {
         date: "2026-06",
-        zh: <>结束了在字节跳动的实习。用 <a href="#aila">AILA</a> 优化提示词后，抖音电商帧意图检测的准确率从 <strong>65% 提升到 92%</strong>。</>,
-        en: <>I wrapped up my internship at ByteDance. With <a href="#aila">AILA</a>, accuracy on our frame intent detection task rose from <strong>65% to 92%</strong>.</>,
+        zh: <>完成字节跳动 DMC 团队实习。<a href="#aila">AILA</a> 通过业务验收，抖音电商帧意图检测准确率从 <strong>65% 提升至 92%</strong>。</>,
+        en: <>Completed my internship at ByteDance. <a href="#aila">AILA</a> passed acceptance testing and improved frame intent detection accuracy on Douyin E-commerce from <strong>65% to 92%</strong>.</>,
     },
     {
         date: "2025-11",
-        zh: <>加入字节跳动 DMC 团队，开始研究怎么自动改进提示词、给电商搜索问题分类。</>,
-        en: <>I joined the DMC team at ByteDance to work on prompt optimization and clustering issues in e-commerce search.</>,
+        zh: <>加入字节跳动 DMC 团队，担任大模型应用实习生，负责提示词自动优化与电商搜索问题聚类。</>,
+        en: <>Joined the DMC team at ByteDance as an LLM applications intern to work on automated prompt optimization and clustering of e-commerce search issues.</>,
     },
 ];
 

@@ -29,14 +29,14 @@ export default function About() {
         <div className="intro-text">
             {zh ? (
                 <>
-                    <p>你好，我是徐程林！我在{school}读数据科学硕士。此前，我在{company} DMC 团队实习，做大模型应用。</p>
-                    <p>我对<strong>智能体</strong>和<strong>大模型评测</strong>很感兴趣。做 <a href="#mgal">MGAL</a> 时，我们想知道，同一篇长文换种语言，模型还能找到指定的那个词吗？我也喜欢做 <strong>AI 产品</strong>。在 <a href="#paperdraw">PaperDraw</a> 和 <a href="#free-ai-draw">XAI Board</a> 里，你可以接着 AI 的草稿往下画。</p>
+                    <p>我是徐程林，现于{school}攻读数据科学硕士学位。此前，我在{company} DMC 团队担任大模型应用实习生。</p>
+                    <p>我的研究兴趣包括<strong>智能体系统</strong>、<strong>大语言模型评测</strong>与<strong>科研可视化</strong>。我负责多语言长文本基准 <a href="#mgal">MGAL</a> 的词级评测，设计了 <a href="#paperdraw">PaperDraw</a> 的图布局与连线优化算法，并基于 Drawnix 开发了智能绘图工作台 <a href="#free-ai-draw">XAI Board</a>。</p>
                     <p>写这个主页时，{codex} 帮了我不少忙。平时遇到问题，我也常找 {gemini}、{deepseek} 和 {claude} 商量。（Claude 单方面终止了合作，通知方式是封号。）</p>
                 </>
             ) : (
                 <>
-                    <p>Hi, I’m Chenglin! I’m a master’s student in Data Science at {school}. I previously interned with the DMC team at {company}, working on LLM applications.</p>
-                    <p>I’m interested in <strong>AI agents</strong> and <strong>LLM evaluation</strong>. For <a href="#mgal">MGAL</a>, I tested how well models can find a specific word in six language versions of the same document. I also like building <strong>AI tools</strong>. <a href="#paperdraw">PaperDraw</a> and <a href="#free-ai-draw">XAI Board</a> let you edit the diagrams a model draws.</p>
+                    <p>I am pursuing an M.Sc. in Data Science at {school}. Previously, I worked on large language model applications as an intern on the DMC team at {company}.</p>
+                    <p>My research interests include <strong>AI agents</strong>, <strong>LLM evaluation</strong> and <strong>scientific visualization</strong>. I designed the word-level evaluation for <a href="#mgal">MGAL</a>, a multilingual long-context benchmark, and developed layout and edge-routing algorithms for <a href="#paperdraw">PaperDraw</a>. I also developed <a href="#free-ai-draw">XAI Board</a>, a Drawnix-based editor for AI-generated diagrams.</p>
                     <p>I built this site with help from {codex}. I also bounce ideas off {gemini}, {deepseek} and {claude} pretty much every day. (Claude and I are on a break. It broke the news by banning my account.)</p>
                 </>
             )}

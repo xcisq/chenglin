@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Send, Snowflake } from "lucide-react";
 import "../css/Footer.css";
 
-const updated = "2026-12-13";
+const updated = "2026-12-14";
 const updateDate = locale => new Date(updated).toLocaleDateString(locale, { dateStyle: "long", timeZone: "UTC" });
 
 function Snow() {

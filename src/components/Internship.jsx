@@ -19,7 +19,7 @@ export default function Internship() {
                             {zh ? "字节跳动 · DMC" : "ByteDance · DMC"} <ArrowUpRight size={15} />
                         </a>
                     </h3>
-                    <p>{zh ? "大模型应用实习生" : "LLM Application Intern"}</p>
+                    <p>{zh ? "大模型应用实习生" : "LLM Applications Intern"}</p>
                 </div>
                 <div className="org-period">
                     <time>{zh ? "2025.11 至 2026.06" : "Nov 2025 to Jun 2026"}</time>
@@ -28,13 +28,13 @@ export default function Internship() {
                 <ul className="exp-details">
                     {zh ? (
                         <>
-                            <li>我设计并实现了 <a href="#aila">AILA</a>，让团队可以同时测试多版提示词。原来要花一两天的调优，现在几小时就能完成。抖音电商帧意图检测的准确率从 <strong>65% 提升到 92%</strong>，处理效率提升 5 倍。</li>
-                            <li>我还给 <strong>7.4 万余条</strong>电商搜索问题做了聚类。先用大模型分层描述问题，再用语义向量、UMAP 和 HDBSCAN 分组。与历史结果对齐、重新聚类噪声样本并用 AILA 调优后，非噪声样本的聚类准确率达到 <strong>98.48%</strong>。</li>
+                            <li>主导自动化提示词优化系统 <a href="#aila">AILA</a> 的设计与开发。通过错误归因和多版本并行评测，将抖音电商帧意图检测准确率从 <strong>65% 提升至 92%</strong>，处理效率提升约 5 倍，单轮调优时间由一至两天缩短至数小时。</li>
+                            <li>对两批共 <strong>7.4 万余条</strong>电商搜索样本进行语义聚类。采用 UMAP 降维和 HDBSCAN 聚类，通过历史簇对齐与噪声点再聚类，将离散问题占比从 25.5% 降至 19.3%。结合簇级规则与 AILA 调优后，非噪声样本上的准确率达到 <strong>98.48%</strong>。</li>
                         </>
                     ) : (
                         <>
-                            <li>I built <a href="#aila">AILA</a> so the team could test several prompts at once. A round of tuning went from one or two days to a few hours. On Douyin’s e-commerce frame intent detection task, accuracy rose <strong>from 65% to 92%</strong> and throughput grew fivefold.</li>
-                            <li>I grouped <strong>over 74,000 e-commerce search issues</strong> using LLM descriptions, embeddings, UMAP and HDBSCAN. After I matched the groups to past clusters, reclustered outliers and tuned the prompts with AILA, accuracy on non-noise samples reached <strong>98.48%</strong>.</li>
+                            <li>Led the design and development of <a href="#aila">AILA</a>, an automated prompt optimization system. Error analysis and parallel prompt evaluation improved frame intent detection accuracy on Douyin E-commerce <strong>from 65% to 92%</strong>. Throughput increased approximately fivefold, and each tuning cycle took hours compared with one to two days previously.</li>
+                            <li>Applied UMAP and HDBSCAN to embeddings of LLM-generated descriptions for <strong>over 74,000 e-commerce search samples</strong> across two batches. Aligning new data with existing clusters and reclustering outliers reduced the share of unclustered issues from 25.5% to 19.3%. Cluster-specific rules combined with AILA tuning achieved <strong>98.48% accuracy</strong> on non-noise samples.</li>
                         </>
                     )}
                 </ul>

@@ -7,16 +7,14 @@ import "../css/ProjectDrawer.css";
 const drawerCopy = {
     zh: {
         close: "关闭详情",
-        context: "为什么做",
-        decisions: "怎么做的",
-        outcomes: "结果如何",
+        paper: ["研究背景", "研究方法", "研究结果"],
+        project: ["项目背景", "技术方案", "项目成果"],
         links: "相关链接",
     },
     en: {
         close: "Close details",
-        context: "The question",
-        decisions: "How it works",
-        outcomes: "Results",
+        paper: ["Background", "Methods", "Findings"],
+        project: ["Objective", "Implementation", "Results"],
         links: "Links",
     },
 };
@@ -24,6 +22,7 @@ const drawerCopy = {
 export default function ProjectDrawer({ project, language, onClose }) {
     const isChinese = language === "zh";
     const text = drawerCopy[language];
+    const [context, decisions, outcomes] = project.authors.length ? text.paper : text.project;
 
     const titleText = isChinese ? project.title : project.titleEn;
     const image = !isChinese && project.imageEn ? project.imageEn : project.image;
@@ -80,11 +79,11 @@ export default function ProjectDrawer({ project, language, onClose }) {
                     {study && (
                         <div className="drawer-narrative">
                             <div className="drawer-block">
-                                <h4>{text.context}</h4>
+                                <h4>{context}</h4>
                                 <p>{study.context}</p>
                             </div>
                             <div className="drawer-block">
-                                <h4>{text.decisions}</h4>
+                                <h4>{decisions}</h4>
                                 <ul>
                                     {study.decisions.map((decision) => (
                                         <li key={decision}>{decision}</li>
@@ -92,7 +91,7 @@ export default function ProjectDrawer({ project, language, onClose }) {
                                 </ul>
                             </div>
                             <div className="drawer-block">
-                                <h4>{text.outcomes}</h4>
+                                <h4>{outcomes}</h4>
                                 <p>{study.outcomes}</p>
                             </div>
                         </div>
