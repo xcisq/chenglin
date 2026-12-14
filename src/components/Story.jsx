@@ -20,7 +20,7 @@ const slides = [
     },
     {
         project: "aila",
-        zh: ["自动化提示词优化", "在字节跳动实习期间，我主导开发了 AILA。该系统通过错误分析和多版本并行评测，将抖音电商帧意图检测准确率从 65% 提升至 92%。"],
+        zh: ["自动化提示词优化", "在字节跳动实习期间，我主导开发了 AILA。该系统通过错误分析和多版本对比评测，将抖音电商帧意图检测准确率从 65% 提升至 92%。"],
         en: ["Prompt optimization", "At ByteDance, I led development of AILA. It improved frame intent detection accuracy on Douyin E-commerce from 65% to 92% through automated prompt optimization."],
     },
     {

@@ -1,72 +1,90 @@
-/* Keep the labels in HTML so the same engraved plate works in both languages. */
-.aila-plate {
-  container-type: inline-size;
+#aila .work-preview {
+  aspect-ratio: 1.56;
+  max-height: 340px;
+  padding: 2.5% 2%;
+}
+.diagram-open {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: white;
+  cursor: zoom-in;
+}
+.diagram-open:focus-visible { outline-offset: -3px; }
+.diagram-open img {
+  width: 100%;
+  height: auto;
+  padding: 2.5% 1.8% 1.8%;
+}
+.diagram-open > span, .diagram-viewer header {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface-card);
+}
+.diagram-open > span {
+  padding: 10px 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  border-top: 1px solid var(--divider-soft);
+}
+.diagram-open strong, .diagram-viewer button {
+  display: inline-flex;
   justify-content: center;
   align-items: center;
-  width: 100%;
-  color: #26204d;
-  background: #f7f3fe;
-  line-height: 1.15;
+  gap: 6px;
+  white-space: nowrap;
+  color: var(--accent-dark);
 }
-.aila-heading {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  width: 90%;
-  padding-top: 4cqw;
+.diagram-open:hover strong { text-decoration: underline; }
+.diagram-viewer {
+  width: min(1600px, 96vw);
+  max-height: 96dvh;
+  color: var(--text);
+  background: var(--surface-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
-.aila-name {
-  font-weight: 700;
-  font-size: 7.6cqw;
-  letter-spacing: .015em;
+.diagram-viewer::backdrop { background: #15102cc9; }
+.diagram-viewer header { padding: 5px 8px 5px 16px; gap: 4px; }
+.diagram-viewer h3 {
+  margin-right: auto;
+  font-size: 15px;
+  font-weight: 610;
+  line-height: 1.3;
 }
-.aila-result { text-align: right; }
-.aila-result > span {
-  display: flex;
-  align-items: center;
-  justify-content: end;
-  gap: .3em;
-  font-size: 6.1cqw;
-  font-weight: 470;
-  letter-spacing: -.035em;
+.diagram-viewer button {
+  font-size: 14px;
+  font-weight: 530;
+  min-width: 42px;
+  min-height: 42px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
 }
-.aila-result svg { width: .95em; height: .95em; stroke-width: 1.5; color: #806aba; }
-.aila-result b { color: #6241aa; font-weight: 690; }
-.aila-heading small {
-  display: block;
-  margin-top: .32em;
-  font-size: clamp(11px, 2.55cqw, 14px);
-  font-weight: 470;
-  color: #554b74;
-  letter-spacing: .01em;
+.diagram-viewer button:hover { background: var(--surface); }
+.diagram-viewer p {
+  padding: 8px 16px;
+  color: var(--muted);
+  font-size: 13px;
 }
-.aila-plate img {
-  width: 95%;
+.diagram-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: white;
+  max-height: calc(96dvh - 102px);
+  padding: 10px;
+}
+.diagram-scroll:focus-visible { outline-offset: -3px; }
+.diagram-scroll img {
   height: auto;
-  min-height: 0;
+  margin: 0 auto;
+  max-height: calc(96dvh - 122px);
   object-fit: contain;
 }
-.aila-stages {
-  display: grid;
-  grid-template-columns: 28% 22% 25% 25%;
-  width: 95%;
-  padding: 0 0 4.3cqw;
-  text-align: center;
-  font-size: clamp(12px, 2.75cqw, 15px);
-  font-weight: 560;
-  line-height: 1.28;
-  text-wrap: balance;
+.diagram-scroll[data-zoomed="true"] img {
+  max-width: none;
+  max-height: none;
+  width: max(1250px, 150%);
 }
-.aila-stages span { padding-inline: .6cqw; }
-.aila-stages:lang(en) { font-size: clamp(12px, 2.5cqw, 14px); }
-
-/* The list preview has a separate caption. The introduction already shows the result. */
-.work-preview .aila-plate, .story-frame .aila-plate { height: 100%; overflow: hidden; }
-.work-preview .aila-heading { align-items: center; padding-block: 2.5cqw 2px; }
-.work-preview .aila-heading small, .work-preview .aila-stages, .story-frame .aila-heading { display: none; }
-.work-preview .aila-name { font-size: clamp(20px, 7.6cqw, 36px); }
-.work-preview .aila-result > span { font-size: clamp(16px, 6.1cqw, 28px); }
-.story-frame .aila-plate { padding-top: 4px; min-height: 0; }
-.story-frame .aila-stages { padding-bottom: 3cqw; }

@@ -56,7 +56,7 @@ export default function ProjectDrawer({ project, language, onClose }) {
                     )}
 
                     <div className={`drawer-cover-frame drawer-cover-${project.id}`}>
-                        <ProjectImage project={project} />
+                        <ProjectImage project={project} detail />
                     </div>
 
                     {metrics.length > 0 && (

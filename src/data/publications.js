@@ -1,4 +1,5 @@
-import ailaImage from "../assets/aila-workflow.webp";
+import ailaZh from "../assets/aila-architecture-zh.webp";
+import ailaEn from "../assets/aila-architecture-en.webp";
 import mgalImage from "../assets/mgal-overview.webp";
 import freeAiDrawImage from "../assets/free-ai-draw.webp";
 import paperdrawImage from "../assets/paperdraw-ui.webp";
@@ -10,25 +11,38 @@ const publicationEntries = [
         id: "aila",
         title: "AILA：自动化提示词优化系统",
         titleEn: "AILA: Automated Prompt Optimization System",
-        abstract: "AILA 分析模型的预测错误，生成多版候选提示词，再并行评测各版本。在抖音电商帧意图检测任务中，准确率从 65% 提升至 92%。",
-        abstractEn: "AILA analyzes prediction errors, generates candidate prompts and evaluates them in parallel. It improved frame intent detection accuracy on Douyin E-commerce from 65% to 92%.",
+        abstract: "AILA 根据模型的预测错误并行生成多版候选提示词，在标注数据集上逐一评测。在抖音电商帧意图检测任务中，准确率从 65% 提升至 92%。",
+        abstractEn: "AILA analyzes prediction errors, generates candidate prompts in parallel and tests each one against labeled data. It improved frame intent detection accuracy on Douyin E-commerce from 65% to 92%.",
         role: "字节跳动 DMC · 主导需求分析、评测指标设计、系统架构设计与原型开发",
         roleEn: "ByteDance DMC · Led requirements analysis, evaluation design, system architecture and prototyping",
         authors: [],
         venues: [{ name: "Agentic Workflow", type: "project" }],
         links: {},
-        image: ailaImage,
-        imageWidth: 2079,
-        imageHeight: 756,
+        imageWidth: 1568,
+        imageHeight: 1003,
+        diagram: {
+            zh: {
+                src: ailaZh,
+                title: "AILA 系统架构",
+                note: "图中样本和柱状图仅作示意",
+                alt: "AILA 根据标注数据和初始提示词建立基线。智能体分析错例，生成候选提示词。系统比较各版本的准确率和 F1，达到早停条件后输出最优版本，否则将错例和最优版本反馈至下一轮。",
+            },
+            en: {
+                src: ailaEn,
+                title: "AILA architecture",
+                note: "Samples and charts are illustrative.",
+                alt: "AILA establishes a baseline with labeled data and a seed prompt. The agent analyzes errors and generates candidates. The system compares accuracy and F1, then returns the best prompt at early stopping or feeds it and the errors into the next round.",
+            },
+        },
         tags: ["Agent", "Prompt Optimization", "Evaluation", "Production"],
         metrics: {
             zh: [
-                { value: "数小时", label: "单轮调优耗时" },
+                { value: "65% → 92%", label: "帧意图检测准确率" },
                 { value: "20 个百分点以上", label: "关键子类 F1 提升" },
                 { value: "约 5 倍", label: "处理效率提升" },
             ],
             en: [
-                { value: "A few hours", label: "Time per iteration" },
+                { value: "65% → 92%", label: "Frame intent accuracy" },
                 { value: "20+ points", label: "F1 gain on key subclasses" },
                 { value: "≈5×", label: "Throughput" },
             ],
@@ -38,7 +52,7 @@ const publicationEntries = [
                 context: "复杂业务规则下，人工调整提示词通常需要一至两天。缺少统一的评测标准和版本记录，团队难以比较不同修改方案的效果。",
                 decisions: [
                     "定义准确率、成本与处理效率等指标，统一各版本的评测标准。",
-                    "设计自动调优流程，由智能体分析错误原因、生成候选提示词。系统并行评测候选版本，按早停条件结束迭代并保留最优版本。",
+                    "设计自动调优流程。智能体分析错例，按不同策略并行生成候选提示词。系统在标注数据集上逐版评测，达到早停条件后保留最优版本。",
                     "实现多模型调度、提示词版本管理与回滚，支持追溯每轮调优的输入、改动和评测结果。",
                 ],
                 outcomes: "AILA 通过抖音电商帧意图检测任务的业务验收。单轮调优时间从一至两天缩短至数小时，人力成本降低约 80%。",
@@ -47,7 +61,7 @@ const publicationEntries = [
                 context: "Manual prompt tuning for complex business rules took one to two days per iteration. Inconsistent metrics and limited version history made revisions difficult to compare.",
                 decisions: [
                     "Defined shared metrics for accuracy, cost and throughput to compare prompt versions under consistent conditions.",
-                    "Designed an agent to analyze prediction errors and propose prompt revisions. The system evaluates candidates in parallel and uses early stopping to retain the best version.",
+                    "Designed an agent that analyzes errors and generates prompt variants in parallel. The system evaluates each variant against labeled data and retains the best one when the stopping criteria are met.",
                     "Implemented model scheduling, version tracking and rollback so the team could trace each revision to its inputs and evaluation results.",
                 ],
                 outcomes: "AILA passed acceptance testing for frame intent detection on Douyin E-commerce. Tuning time fell from one to two days to a few hours per iteration, and labor costs declined by approximately 80%.",

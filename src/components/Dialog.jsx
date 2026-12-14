@@ -14,7 +14,10 @@ export default function Dialog({ className, titleId, onClose, children, onKeyDow
             className={className}
             aria-labelledby={titleId}
             onKeyDown={onKeyDown}
-            onCancel={onClose}
+            onCancel={event => {
+                // React propagates a nested dialog's Escape event to its parent.
+                if (event.target === event.currentTarget) onClose();
+            }}
             onClick={event => {
                 if (event.target === event.currentTarget) onClose();
             }}
