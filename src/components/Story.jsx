@@ -1,3 +1,4 @@
+import ProjectImage from "./ProjectImage";
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Pause, Play, RotateCcw, X } from "lucide-react";
 import { useLanguage } from "../context/useLanguage";
@@ -41,7 +42,6 @@ export default function Story({ onClose }) {
     const index = Math.min(slides.length - 1, Math.floor(elapsed / duration));
     const slide = slides[index];
     const project = publications.find(item => item.id === slide.project);
-    const image = project ? (!zh && project.imageEn) || project.image : slide.image;
 
     useEffect(() => {
         if (paused || ended) return;
@@ -76,7 +76,7 @@ export default function Story({ onClose }) {
                     <button onClick={onClose} aria-label={zh ? "关闭介绍" : "Close introduction"}><X size={20} /></button>
                 </div>
                 <div className={index === 0 ? "story-frame portrait" : "story-frame"}>
-                    <img src={image} alt={project ? (zh ? project.title : project.titleEn) : "Chenglin Xu"} />
+                    {project ? <ProjectImage project={project} /> : <img src={slide.image} alt="Chenglin Xu" />}
                 </div>
                 <div className="story-text" aria-live="polite">
                     <h2 id="story-title">{slide[language][0]}</h2>

@@ -1,5 +1,4 @@
-import ailaImage from "../assets/aila.svg";
-import ailaImageEn from "../assets/aila-en.svg";
+import ailaImage from "../assets/aila-workflow.webp";
 import mgalImage from "../assets/mgal-overview.webp";
 import freeAiDrawImage from "../assets/free-ai-draw.webp";
 import paperdrawImage from "../assets/paperdraw-ui.webp";
@@ -19,18 +18,17 @@ const publicationEntries = [
         venues: [{ name: "Agentic Workflow", type: "project" }],
         links: {},
         image: ailaImage,
-        imageEn: ailaImageEn,
-        imageWidth: 1200,
-        imageHeight: 750,
+        imageWidth: 2079,
+        imageHeight: 756,
         tags: ["Agent", "Prompt Optimization", "Evaluation", "Production"],
         metrics: {
             zh: [
-                { value: "65% → 92%", label: "帧意图检测准确率" },
+                { value: "数小时", label: "单轮调优耗时" },
                 { value: "20 个百分点以上", label: "关键子类 F1 提升" },
                 { value: "约 5 倍", label: "处理效率提升" },
             ],
             en: [
-                { value: "65% → 92%", label: "Frame intent accuracy" },
+                { value: "A few hours", label: "Time per iteration" },
                 { value: "20+ points", label: "F1 gain on key subclasses" },
                 { value: "≈5×", label: "Throughput" },
             ],

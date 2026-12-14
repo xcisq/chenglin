@@ -1,3 +1,4 @@
+import ProjectImage from "./ProjectImage";
 import Dialog from "./Dialog";
 import { ArrowUpRight, X } from "lucide-react";
 import { getPaperLinks } from "../data/publications.js";
@@ -25,7 +26,6 @@ export default function ProjectDrawer({ project, language, onClose }) {
     const [context, decisions, outcomes] = project.authors.length ? text.paper : text.project;
 
     const titleText = isChinese ? project.title : project.titleEn;
-    const image = !isChinese && project.imageEn ? project.imageEn : project.image;
     const links = getPaperLinks(project, language);
     const metrics = project.metrics?.[language] || [];
     const study = project.caseStudy?.[language];
@@ -56,13 +56,7 @@ export default function ProjectDrawer({ project, language, onClose }) {
                     )}
 
                     <div className={`drawer-cover-frame drawer-cover-${project.id}`}>
-                        <img
-                            src={image}
-                            alt={titleText}
-                            className="drawer-cover-image"
-                            width={project.imageWidth}
-                            height={project.imageHeight}
-                        />
+                        <ProjectImage project={project} />
                     </div>
 
                     {metrics.length > 0 && (

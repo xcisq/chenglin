@@ -102,7 +102,7 @@
   background: #fff;
 }
 
-.drawer-cover-image {
+.drawer-cover-frame > img {
   width: 100%;
   height: auto;
   display: block;

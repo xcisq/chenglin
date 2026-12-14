@@ -1,0 +1,72 @@
+/* Keep the labels in HTML so the same engraved plate works in both languages. */
+.aila-plate {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  color: #26204d;
+  background: #f7f3fe;
+  line-height: 1.15;
+}
+.aila-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 90%;
+  padding-top: 4cqw;
+}
+.aila-name {
+  font-weight: 700;
+  font-size: 7.6cqw;
+  letter-spacing: .015em;
+}
+.aila-result { text-align: right; }
+.aila-result > span {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: .3em;
+  font-size: 6.1cqw;
+  font-weight: 470;
+  letter-spacing: -.035em;
+}
+.aila-result svg { width: .95em; height: .95em; stroke-width: 1.5; color: #806aba; }
+.aila-result b { color: #6241aa; font-weight: 690; }
+.aila-heading small {
+  display: block;
+  margin-top: .32em;
+  font-size: clamp(11px, 2.55cqw, 14px);
+  font-weight: 470;
+  color: #554b74;
+  letter-spacing: .01em;
+}
+.aila-plate img {
+  width: 95%;
+  height: auto;
+  min-height: 0;
+  object-fit: contain;
+}
+.aila-stages {
+  display: grid;
+  grid-template-columns: 28% 22% 25% 25%;
+  width: 95%;
+  padding: 0 0 4.3cqw;
+  text-align: center;
+  font-size: clamp(12px, 2.75cqw, 15px);
+  font-weight: 560;
+  line-height: 1.28;
+  text-wrap: balance;
+}
+.aila-stages span { padding-inline: .6cqw; }
+.aila-stages:lang(en) { font-size: clamp(12px, 2.5cqw, 14px); }
+
+/* The list preview has a separate caption. The introduction already shows the result. */
+.work-preview .aila-plate, .story-frame .aila-plate { height: 100%; overflow: hidden; }
+.work-preview .aila-heading { align-items: center; padding-block: 2.5cqw 2px; }
+.work-preview .aila-heading small, .work-preview .aila-stages, .story-frame .aila-heading { display: none; }
+.work-preview .aila-name { font-size: clamp(20px, 7.6cqw, 36px); }
+.work-preview .aila-result > span { font-size: clamp(16px, 6.1cqw, 28px); }
+.story-frame .aila-plate { padding-top: 4px; min-height: 0; }
+.story-frame .aila-stages { padding-bottom: 3cqw; }

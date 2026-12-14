@@ -1,3 +1,4 @@
+import ProjectImage from "./ProjectImage";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, BookOpen, ChevronRight, FileText, Github, Link2 } from "lucide-react";
 import { useLanguage } from "../context/useLanguage";
@@ -17,7 +18,6 @@ function Work({ paper, onOpen }) {
     const { language } = useLanguage();
     const zh = language === "zh";
     const title = zh ? paper.title : paper.titleEn;
-    const image = !zh && paper.imageEn ? paper.imageEn : paper.image;
     const [expanded, setExpanded] = useState(false);
     const longList = paper.authors.length > 5;
     const authors = longList && !expanded ? paper.authors.slice(0, 3) : paper.authors;
@@ -26,7 +26,7 @@ function Work({ paper, onOpen }) {
     return (
         <article className="publication-card" id={paper.id}>
             <button className="work-preview" onClick={onOpen} aria-label={label + " · " + title} aria-haspopup="dialog">
-                <img src={image} alt="" width={paper.imageWidth} height={paper.imageHeight} fetchPriority="low" />
+                <ProjectImage project={paper} preview />
             </button>
             <div className="publication-content">
                 <h3>

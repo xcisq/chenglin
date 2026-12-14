@@ -37,7 +37,7 @@ dialog::backdrop { background: #15102c99; }
   place-items: center;
   overflow: hidden;
 }
-.story-frame img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+.story-frame > img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
 .story-frame.portrait { background: url("/violet-waves.webp") center / cover; }
 .story-frame.portrait img {
   height: 74%;
